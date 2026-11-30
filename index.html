@@ -1,4 +1,425 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYSTINFO Academy · IA Expert</title>
-<style>body{margin:0;background:#EEF3F7;font:18px/1.45 Calibri,"Segoe UI",Arial,sans-serif;color:#1F2A33}.w{max-width:760px;margin:0 auto;padding:30px 22px}img{height:56px}h1{font:700 30px Georgia,serif;color:#04243B;margin:10px 0 4px}.k{font-size:12px;letter-spacing:.2em;font-weight:700;color:#0C78C0;text-transform:uppercase}a.c{display:block;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(4,36,59,.16);padding:16px 20px;margin-top:14px;text-decoration:none;color:inherit}a.c b{font:700 20px Georgia,serif;color:#04243B;display:block}a.c:hover{outline:2px solid #0C78C0}</style></head><body><div class="w"><img src="logo.jpg" alt="SYSTINFO"><div class="k">Parcours IA Expert</div><h1>Module 3 · Recherche hybride, reclassement et ancrage</h1>
-<a class="c" href="week7/j1/cours.html"><b>Le cours</b>Support interactif de la séance (Semaine 7, jour 1)</a>
-<a class="c" href="week7/j1/atelier/"><b>L’atelier de A à Z</b>Pas à pas détaillé, avec les fichiers à télécharger</a></div></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Expert — SYSTINFO Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:hsl(48 33% 97%);--ink:hsl(215 60% 9%);--card:#fff;--navy:hsl(213 71% 18%);--navy-dark:hsl(214 76% 11%);--gold:hsl(38 44% 60%);--gold-dark:hsl(35 55% 32%);--muted:hsl(40 16% 92%);--muted-fg:hsl(215 16% 35%);--rule:hsl(38 18% 87%);--radius:.375rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;margin:0;color:var(--navy)}
+header.top{background:var(--navy-dark);color:#fff;border-bottom:4px solid var(--gold)}
+.top-in{max-width:1080px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:var(--radius);padding:4px;height:72px;width:72px;object-fit:contain;flex:none}
+.brand{font:700 24px "Playfair Display",Georgia,serif;letter-spacing:.06em}
+.brand small{display:block;font:500 11px "IBM Plex Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.top-in .sw{margin-left:auto;display:flex;gap:8px}
+.top-in .sw a{color:hsl(48 33% 90%);text-decoration:none;font-size:14px;padding:7px 12px;border:1px solid hsl(214 40% 30%);border-radius:var(--radius)}
+.top-in .sw a:hover{background:hsl(214 60% 16%)}
+.top-in .sw a.on{border-color:var(--gold);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:36px 24px 72px}
+.hero h1{font-size:34px;line-height:1.2}
+.hero .rule{height:2px;width:56px;background:var(--gold);margin:14px 0 16px}
+.hero p{margin:0;max-width:760px;color:var(--muted-fg);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:26px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:var(--radius);padding:14px 18px}
+.kpi b{display:block;font:600 30px "Playfair Display",serif;color:var(--navy)}
+.kpi span{color:var(--muted-fg);font-size:13px}
+.toc{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.toc a{text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:var(--radius);padding:8px 14px;font-weight:500;font-size:14px}
+.toc a:hover{background:var(--muted)}
+.seance{margin-top:48px}
+.s-head{background:var(--navy-dark);color:#fff;border-radius:var(--radius);padding:22px 26px;border-left:5px solid var(--gold)}
+.s-head .tag{font:500 11px "IBM Plex Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.s-head h2{color:#fff;font-size:25px;margin:6px 0 6px}
+.s-head p{margin:0;color:hsl(48 33% 85%)}
+.themes{display:grid;gap:16px;margin-top:18px}
+.theme{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 24px;display:grid;grid-template-columns:48px 1fr;gap:6px 16px}
+.theme .n{font:600 26px "Playfair Display",serif;color:var(--gold-dark);line-height:1.1}
+.theme h3{font-size:19px;margin-bottom:4px}
+.theme .lead{margin:0 0 8px;color:var(--muted-fg)}
+.theme ul{margin:0;padding-left:20px}
+.theme li{margin:4px 0}
+.theme li::marker{color:var(--gold)}
+.theme li b{color:var(--navy);font-weight:600}
+.note{margin-top:14px;padding:14px 18px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:var(--radius);color:var(--muted-fg)}
+.theme.todo{background:hsl(0 80% 97%);border:1px solid hsl(0 60% 80%);border-left:8px solid hsl(0 72% 45%);box-shadow:0 2px 10px rgba(180,30,30,.10);position:relative}
+.theme.todo .n{font-size:0;line-height:0}
+.theme.todo .n:before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:hsl(0 72% 45%);color:#fff;font:700 22px "IBM Plex Sans",sans-serif;line-height:1}
+.theme.todo h3{color:hsl(0 65% 30%)}
+.theme.todo li::marker{color:hsl(0 72% 45%)}
+.badge{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:99px;font:700 11px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;background:hsl(0 72% 45%);color:#fff;vertical-align:middle;white-space:nowrap}
+.alert{margin-top:28px;padding:22px 26px 22px 84px;background:hsl(40 90% 93%);border:2px solid hsl(32 85% 45%);border-radius:var(--radius);color:var(--ink);position:relative;font-size:17px;line-height:1.6;box-shadow:0 4px 18px rgba(160,90,10,.18)}
+.alert:before{content:"!";position:absolute;left:22px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:hsl(32 85% 45%);color:#fff;font:700 28px "IBM Plex Sans",sans-serif;display:flex;align-items:center;justify-content:center}
+.alert b.t{display:block;font:700 14px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:hsl(25 85% 28%);margin-bottom:6px}
+@media(max-width:640px){.alert{padding:70px 18px 18px;font-size:16px}.alert:before{left:18px;top:18px;transform:none}}
+footer{border-top:1px solid var(--rule);padding:22px 24px;text-align:center;color:var(--muted-fg);font-size:13px}
+@media(max-width:640px){.hero h1{font-size:26px}.theme{grid-template-columns:1fr}.top-in .sw{margin-left:0}.s-head{padding:18px}main{padding:24px 16px 56px}.top-in{padding:16px}}
+@media print{header.top,.toc{display:none}body{background:#fff}.theme{break-inside:avoid}}
+.ateliers{margin-top:36px;padding:26px;background:var(--navy-dark);border-radius:var(--radius);border-left:5px solid var(--gold);scroll-margin-top:90px}
+.ateliers h2{color:#fff;font-size:26px}.ateliers .rule{height:2px;width:56px;background:var(--gold);margin:12px 0 10px}
+.ateliers>p{margin:0 0 18px;color:hsl(48 33% 85%)}
+.at-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.at{display:flex;flex-direction:column;background:#fff;border-top:4px solid var(--gold);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink)}
+.at small{font:600 11px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+.at b{font:600 18px/1.3 "Playfair Display",serif;color:var(--navy);margin:6px 0}
+.at span{color:var(--muted-fg);font-size:14px;flex:1}
+.at i{margin-top:12px;font-style:normal;font-weight:600;color:#fff;background:var(--navy);border-radius:var(--radius);padding:8px 12px;text-align:center}
+.at:hover{box-shadow:0 4px 16px rgba(0,0,0,.25)}.at:hover i{background:var(--gold-dark)}
+.at.new{border-top-color:hsl(150 55% 38%)}.at.new small:after{content:" · Nouveau";color:hsl(150 55% 30%)}
+.ateliers h3{color:var(--gold);font:600 12px "IBM Plex Sans";letter-spacing:.16em;text-transform:uppercase;margin:22px 0 10px}
+
+.grp{margin:60px 0 -30px;padding-top:6px}
+.grp small{display:block;font:600 11px "IBM Plex Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
+.grp h2{font-size:28px;margin:4px 0 4px}
+.grp p{margin:0;color:var(--muted-fg)}
+.grp:after{content:"";display:block;height:2px;width:56px;background:var(--gold);margin-top:12px}
+.note a{color:var(--navy);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <img class="logo" src="logo.jpeg" alt="Logo SYSTINFO">
+  <div class="brand">SYSTINFO<small>Academy · Parcours IA Expert</small></div>
+  <nav class="sw"></nav>
+</div></header>
+<main>
+  <div class="hero">
+    <h1>IA Expert : ce que vous avez appris</h1><div class="rule"></div>
+    <p>Bilan pédagogique de l'ensemble du parcours, qui réunit l'automatisation, la recherche et le module 3 de la Semaine 7. Pour chaque grand thème, vous retrouvez les notions abordées, sans détail technique, afin de situer vos acquis et de préparer la suite.</p>
+    <div class="kpis">
+      <div class="kpi"><b>14</b><span>séances dispensées</span></div>
+      <div class="kpi"><b>79</b><span>grands thèmes abordés</span></div>
+      <div class="kpi"><b>7 semaines</b><span>de formation couvertes à ce jour</span></div>
+      <div class="kpi"><b>100 %</b><span>des thèmes abordés</span></div>
+    </div>
+    <nav class="toc"><a href="#ateliers" style="background:var(--navy);color:#fff;border-left-color:var(--gold)">★ Ateliers</a><a href="#a1">Automatisation · Séance 1 · Cartographier ses processus et découvrir n8n</a><a href="#a2">Automatisation · Séance 2 · n8n en profondeur : logique, erreurs et sous-workflows</a><a href="#a3">Automatisation · Séance 3 · Intégrations, API et connecteurs MCP</a><a href="#a4">Automatisation · Séance 4 · Claude en cinq niveaux : du contexte à la délégation</a><a href="#a5">Automatisation · Séance 5 · Les agents : orchestration multi-agents dans les workflows</a><a href="#a6">Automatisation · Séance 6 · RAG, chatbots, GitHub et mise en production</a><a href="#r1">Recherche · Séance 1 · Fondations des LLM et prompt engineering scientifique</a><a href="#r2">Recherche · Séance 2 · Revue systématique assistée avec Consensus</a><a href="#r3">Recherche · Séance 3 · Revues systématiques et méta-analyses assistées par l'IA</a><a href="#r4">Recherche · Séance 4 · Analyse de la littérature et base de connaissances avec le RAG</a><a href="#r5">Recherche · Séance 5 · Méta-analyse, risque de biais et publication assistées par l'IA</a><a href="#r6">Recherche · Séance 6 · Figures scientifiques et tableaux normalisés avec l'IA</a><a href="#w1">Module 3 · Séance 1 · Recherche hybride, reclassement et ancrage</a><a href="#w2">Module 3 · Séance 2 · Connecteur MCP : exposer son métier à un assistant</a></nav>
+    <div class="alert"><b class="t">Note pédagogique</b>Il faut prendre en considération le retard technique de l'audience (maîtrise des outils, comptes et prérequis) afin d'éviter un fossé entre les objectifs de la formation et le niveau réellement atteint. Le rythme des séances doit s'ajuster à ce niveau.</div>
+  </div>
+  <section class="ateliers" id="ateliers"><h2>Ateliers et supports d'accompagnement</h2><div class="rule"></div>
+<p>Les ateliers à faire en autonomie, séparés des séances ci-dessous. Cliquez sur celui qui vous concerne.</p>
+<h3>Semaine 7 · Recherche hybride, reclassement et ancrage</h3><div class="at-grid"><a class="at new" href="week7/j1/atelier/"><small>Semaine 7 · Atelier</small><b>L'atelier de A à Z</b><span>Pas à pas détaillé, avec les fichiers à télécharger.</span><i>Ouvrir →</i></a><a class="at new" href="week7/j1/cours.html"><small>Semaine 7 · Cours</small><b>Support interactif de la séance</b><span>Le cours du Jour 1 : recherche hybride, reclassement, ancrage et banc d'essai.</span><i>Ouvrir →</i></a></div><h3>Semaine 3 · Guichet intelligent</h3><div class="at-grid"><a class="at new" href="https://systinfoacademy.github.io/AI_Automate/atelier/atelier-guichet-intelligent-a-z.html"><small>Semaine 3 · Atelier</small><b>Le guichet intelligent de A à Z</b><span>Construire pas à pas tous les workflows, des accès aux tests complets, avec fichiers à télécharger.</span><i>Ouvrir →</i></a><a class="at new" href="https://systinfoacademy.github.io/AI_Automate/accompagnement/s3-guichet-intelligent.html"><small>Semaine 3 · Slides</small><b>Présentation d'accompagnement</b><span>Le cas Institut Horizon : chemin rapide (chat) et chemin contrôlé (formulaire).</span><i>Ouvrir →</i></a></div><h3>Semaine 2 · Du message au suivi</h3><div class="at-grid"><a class="at" href="https://systinfoacademy.github.io/AI_Automate/accompagnement/s2-du-message-au-suivi.html"><small>Semaine 2 · Slides</small><b>Du message au suivi</b><span>Slides d'accompagnement de la Semaine 2.</span><i>Ouvrir →</i></a><a class="at" href="https://systinfoacademy.github.io/AI_Automate/accompagnement/ateliers-autonomie.html"><small>Semaine 2 · Ateliers</small><b>Cinq ateliers d'autonomie</b><span>Guides détaillés et quiz pour refaire les workflows seul(e).</span><i>Ouvrir →</i></a></div><h3>Séance 1 et outils</h3><div class="at-grid"><a class="at" href="https://systinfoacademy.github.io/AI_Automate/seance1/atelier1.html"><small>Séance 1 · Atelier 1</small><b>Atelier 1</b><span>Premiers pas avec n8n.</span><i>Ouvrir →</i></a><a class="at" href="https://systinfoacademy.github.io/AI_Automate/seance1/Atelier2_n8nworkflow_ia_q8fw72aa.html"><small>Séance 1 · Atelier 2</small><b>Atelier 2 : workflow n8n</b><span>Construire un workflow n8n.</span><i>Ouvrir →</i></a><a class="at" href="https://systinfoacademy.github.io/AI_Automate/atelier/atelier-n8n-autonome.html"><small>Atelier autonome</small><b>Atelier n8n autonome</b><span>Suivi des étapes et envoi de votre progression.</span><i>Ouvrir →</i></a><a class="at" href="https://systinfoacademy.github.io/AI_Automate/accompagnement/formulaire-avant-seance.html"><small>Avant séance</small><b>Formulaire avant séance</b><span>À remplir avant chaque séance.</span><i>Ouvrir →</i></a><a class="at" href="https://systinfoacademy.github.io/AI_Automate/accompagnement/grille-auto-evaluation.html"><small>Auto-évaluation</small><b>Grille d'auto-évaluation</b><span>Situer vos acquis.</span><i>Ouvrir →</i></a></div></section>
+  
+<div class="grp"><small>Partie 1 · Semaines 1 à 3</small><h2>IA Automatisation</h2><p>De la cartographie des processus et de n8n jusqu'aux agents, au RAG et à la mise en production. Détail complet : <a href="https://systinfoacademy.github.io/AI_Automate/">page IA Automate</a>.</p></div>
+  <section class="seance" id="a1">
+  <div class="s-head"><div class="tag">Automatisation · Séance 1 · Semaine 1 · Jour 1</div><h2>Cartographier ses processus et découvrir n8n</h2><p>Identifier les tâches qui méritent d'être automatisées, puis construire un premier workflow avec n8n.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Les mots de l'automatisation</h3><p class="lead">Partager un vocabulaire commun avant de construire.</p>
+      <ul><li><b>Automatiser</b> : confier une règle à une machine.</li><li><b>Le workflow</b> : une chaîne de montage, du déclencheur aux actions.</li><li><b>Règle, IA ou agent</b> : trois niveaux d'automatisation et deux questions pour choisir.</li><li><b>La donnée</b> : comment une information circule d'une étape à l'autre.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Cartographier ses processus</h3><p class="lead">Choisir les bonnes tâches à automatiser en premier.</p>
+      <ul><li><b>Trois questions</b> pour repérer une tâche candidate.</li><li><b>La matrice fréquence, effort, risque</b> pour prioriser.</li><li><b>Le calcul du gain</b> : le temps libéré sur une année.</li><li><b>Cas pratique</b> : la cartographie d'un directeur d'école, puis <b>atelier 1</b> sur ses propres tâches.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Découvrir n8n</h3><p class="lead">Prendre en main l'outil visuel d'automatisation.</p>
+      <ul><li><b>Un outil visuel</b> : relier des applications sans écrire de code.</li><li><b>L'espace de travail</b> et ses grandes zones.</li><li><b>Les trois familles de nœuds</b>, dont les déclencheurs.</li><li><b>Tester n'est pas publier</b> : la différence entre essai et mise en service.</li><li><b>Démonstration</b> : un premier nœud.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Votre premier workflow de notification</h3><p class="lead">Construire de bout en bout une automatisation utile.</p>
+      <ul><li><b>Le formulaire</b> qui déclenche le workflow.</li><li><b>Le message</b> composé automatiquement.</li><li><b>La connexion à Gmail</b> pour envoyer la notification.</li><li><b>Test, publication et suivi</b> des exécutions.</li><li><b>Quand ça ne marche pas</b> : repérer la cause et corriger.</li><li><b>Atelier de 40 minutes</b> et trois défis pour aller plus loin.</li></ul></div></article>
+  </div>
+</section>
+<section class="seance" id="a2">
+  <div class="s-head"><div class="tag">Automatisation · Séance 2 · Semaine 1 · Jour 2</div><h2>n8n en profondeur : logique, erreurs et sous-workflows</h2><p>Construire pas à pas une veille d'actualité automatisée, qui cherche, trie, résume et envoie un digest, tout en la rendant fiable.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Items, données et expressions</h3><p class="lead">Comprendre ce que n8n manipule réellement.</p>
+      <ul><li><b>Une liste d'items</b> traitée un par un.</li><li><b>Les références</b> pour retrouver une information d'une étape à l'autre.</li><li><b>Une API en trois mots</b>.</li><li><b>Chercher sur le web</b> et <b>normaliser</b> les articles récupérés.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>La logique : décider et nettoyer</h3><p class="lead">Faire en sorte que le workflow prenne les bonnes décisions.</p>
+      <ul><li><b>Les nœuds de décision</b> pour orienter le flux.</li><li><b>La suppression des doublons</b>, avec une mémoire des articles déjà vus.</li><li><b>L'IA qui trie</b> : classer les articles par priorité avec Gemini.</li><li><b>Aiguiller et archiver</b> selon le résultat du tri.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Sous-workflows et planification</h3><p class="lead">Rendre l'automatisation réutilisable et autonome.</p>
+      <ul><li><b>Le sous-workflow</b> : un module que l'on réutilise.</li><li><b>Planifier sans se piéger</b> : exécutions programmées.</li><li><b>Résumer et envoyer</b> : recevoir son premier digest.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Déboguer et tolérer les erreurs</h3><p class="lead">Prévoir les pannes plutôt que les subir.</p>
+      <ul><li><b>Deux familles d'erreurs</b>, deux réponses adaptées.</li><li><b>Les trois choix</b> face à une erreur : s'arrêter, continuer ou rediriger.</li><li><b>Le workflow d'erreur</b> qui prévient en cas de problème.</li><li><b>Repli et alerte</b> : continuer malgré une panne et en être informé.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Héberger, publier, sauvegarder</h3><p class="lead">Passer de l'essai à l'usage réel.</p>
+      <ul><li><b>Où faire tourner n8n</b> : les options d'hébergement.</li><li><b>Enregistrer n'est plus publier</b>.</li><li><b>Quatre réflexes en production</b>.</li><li><b>La règle de sauvegarde 3-2-1</b>.</li><li><b>Publier et exporter</b> son workflow.</li></ul></div></article>
+  </div><div class="note"><b>Livrable :</b> le workflow de veille publié et exporté, à rendre avant le 5 novembre.</div>
+</section>
+<section class="seance" id="a3">
+  <div class="s-head"><div class="tag">Automatisation · Séance 3 · Semaine 2 · Jour 1</div><h2>Intégrations, API et connecteurs MCP</h2><p>Faire dialoguer ses applications entre elles avec n8n, puis ouvrir ses outils à un assistant IA grâce aux connecteurs MCP. Fil rouge : les commandes d'Awa, une commerçante.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Rappels n8n et fil rouge</h3><p class="lead">Repartir des acquis des séances précédentes.</p>
+      <ul><li><b>Le canevas, les nœuds et le déclencheur</b>, entrées et sorties de chaque nœud.</li><li><b>Une ligne égale une fiche</b>, valeur fixe ou expression, tester ou publier.</li><li><b>Le nœud de condition et le traitement par lots</b> (la boucle) vus en séance 2.</li><li><b>Le fil rouge</b> : suivre les commandes d'Awa depuis une feuille de calcul.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Parler aux applications : les API</h3><p class="lead">Comprendre comment deux logiciels s'échangent des données.</p>
+      <ul><li><b>Une API</b> : le guichet d'une application.</li><li><b>Anatomie d'une requête</b> : l'adresse, le verbe et le contenu envoyé.</li><li><b>La réponse</b> : un code de résultat, puis une fiche de données.</li><li><b>Prouver qui on est</b> : clé d'accès ou connexion OAuth2, en quatre temps.</li><li><b>Polling ou webhook</b> : aller chercher les nouveautés ou être prévenu.</li><li><b>Le nœud HTTP Request</b> : la clé universelle quand aucun nœud dédié n'existe.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Atelier : synchroniser Google Sheets et Notion</h3><p class="lead">Garder deux outils à jour sans ressaisie.</p>
+      <ul><li><b>Préparer Notion</b> : une base « Commandes », sa connexion et son partage.</li><li><b>Une seule source</b> : la feuille, avec un identifiant unique par commande, et une synchronisation par interrogation régulière (polling).</li><li><b>Importer le squelette</b> du workflow, puis le comprendre nœud par nœud.</li><li><b>Trouvée ou pas ?</b> Mettre à jour la fiche existante ou en créer une nouvelle.</li><li><b>Branche d'erreur</b>, test partiel, puis publication.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Atelier : un bot de reporting Telegram</h3><p class="lead">Recevoir chaque jour un état des commandes.</p>
+      <ul><li><b>Créer son bot</b> et retrouver son identifiant de conversation.</li><li><b>Compter par statut</b> et composer le message.</li><li><b>Envoyer</b> le rapport sur Telegram.</li><li><b>Option</b> : faire rédiger un résumé par l'IA.</li><li><b>Problèmes fréquents</b> : comptes et accès, synchronisation, réglages.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Les connecteurs MCP</h3><p class="lead">Donner à un assistant IA l'accès à vos outils.</p>
+      <ul><li><b>Le problème</b> : un modèle ne voit pas vos outils par défaut.</li><li><b>MCP</b> : une prise standard pour les brancher.</li><li><b>Dans n8n</b> : un agent et les outils qu'on lui confie.</li><li><b>Démonstration</b> : interroger la base d'Awa en langage courant.</li><li><b>Workflow ou agent</b> : quand choisir l'un ou l'autre.</li></ul></div></article>
+  </div><div class="note"><b>Bilan :</b> les rappels, les boucles, l'authentification OAuth, l'intégration de Google Sheets et la synchronisation avec Notion par polling ont été traités. Le bot de reporting et l'introduction au MCP ont également été traités.</div>
+</section>
+<section class="seance" id="a4">
+  <div class="s-head"><div class="tag">Automatisation · Séance 4 · Semaine 2 · Jour 2</div><h2>Claude en cinq niveaux : du contexte à la délégation</h2><p>Monter en puissance avec Claude sur un cas d'entreprise fictive, NERE Services : lui faire connaître son travail, brancher ses outils, lui faire livrer des documents, construire des applications, puis lui déléguer des tâches.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Niveau 1 · Faire connaître votre travail à Claude</h3><p class="lead">Donner à l'assistant le contexte et les règles de l'entreprise.</p>
+      <ul><li><b>Le projet Claude</b> : contexte de l'entreprise et instructions en six blocs (rôle, mission, sources, règles, format, vérification).</li><li><b>Faire rédiger ses instructions</b> avec un banc d'essai multi-modèles.</li><li><b>Travailler sur un dossier</b> : inventaire sans rien modifier, puis production d'un classeur Excel.</li><li><b>Chasse aux anomalies</b> : contrôler des factures et des fichiers RH règle par règle, preuves à l'appui.</li><li><b>Les skills</b> : lire un skill avant de l'installer, en créer un pour contrôler les factures fournisseurs, le tester sur un lot jamais vu.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Niveau 2 · Connecter vos outils</h3><p class="lead">Brancher sa messagerie pour gagner du temps.</p>
+      <ul><li><b>Le connecteur Gmail</b> : vérifier qu'il répond.</li><li><b>Trier et retrouver</b> ses e-mails et leurs pièces jointes.</li><li><b>Rédiger un brouillon</b> de courrier fournisseur avec le skill du niveau 1, sans rien envoyer sans validation.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Niveau 3 · Faire livrer</h3><p class="lead">Obtenir des documents prêts à l'emploi.</p>
+      <ul><li><b>Recherche et document</b> : une synthèse sourcée livrée en document.</li><li><b>De document à présentation</b> : dix diapositives à partir d'un lien.</li><li><b>Modifier de façon ciblée</b> un document ou une diapositive par simple demande.</li><li><b>Note de synthèse mensuelle</b> et <b>tableau de bord interactif</b> construit à partir d'un classeur.</li><li><b>Option métier</b> : transformer un processus de sa propre cartographie en skill.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Niveau 4 · Faire construire (Supabase)</h3><p class="lead">Obtenir de vraies applications sans programmer soi-même.</p>
+      <ul><li><b>Déjà fait</b> : chacun a pu créer son MVP (un site) avec Claude Code.</li><li><b>Planifier avant d'écrire</b> : faire proposer la structure d'un registre de données.</li><li><b>Une base Supabase</b> créée et alimentée, avec authentification, stockage et interface.</li><li><b>Variante</b> : un portail avec ses indicateurs.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Niveau 5 · Déléguer</h3><p class="lead">Confier des tâches répétitives à des agents.</p>
+      <ul><li><b>Veille emploi</b> : trouver des offres, puis lancer trois agents en parallèle.</li><li><b>Tâche planifiée</b> : refaire la veille automatiquement chaque lundi.</li></ul></div></article>
+  </div><div class="note"><b>Bilan :</b> la création de compte Supabase, celle de la base de données (après le MVP réalisé avec Claude Code) et la démonstration multi-agents ont été traitées. <br><b>Méthode du jour :</b> pour chaque prompt, comparer le résultat à un point de contrôle, puis signaler « résultat obtenu » ou « bloqué » pour suivre sa progression.</div>
+</section>
+<section class="seance" id="a5">
+  <div class="s-head"><div class="tag">Automatisation · Séance 5 · Semaine 3 · Jour 1</div><h2>Les agents : orchestration multi-agents dans les workflows</h2><p>Construire un système qui reçoit les demandes d'une boîte de contact, les fait qualifier et rédiger par des agents spécialisés, puis ne répond qu'avec l'accord d'un humain. Fil rouge : la boîte de réception de Mariam.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Recevoir et tracer</h3><p class="lead">Poser la base du système : déclencheur, traitement, trace.</p>
+      <ul><li><b>Le cas</b> : une vingtaine de messages par jour à trier, comprendre et traiter.</li><li><b>Le schéma de base</b> : un formulaire de contact, un traitement, une ligne de suivi avec un statut.</li><li><b>Construire avec Claude</b> : coller un prompt par étape, puis retrouver chaque nœud dans n8n.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Un agent qui qualifie seul</h3><p class="lead">Passer d'un workflow à un agent.</p>
+      <ul><li><b>Workflow ou agent</b> : un chemin connu d'avance, ou un modèle qui choisit ses étapes.</li><li><b>Anatomie d'un agent</b> : la demande en entrée, la consigne système, une sortie structurée.</li><li><b>Qualification automatique</b> : catégorie, urgence, résumé et informations manquantes.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Des outils et une mémoire</h3><p class="lead">Donner à l'agent de quoi chercher et se souvenir.</p>
+      <ul><li><b>Un outil, c'est trois choses</b> : un nom, une description et des paramètres que le modèle remplit.</li><li><b>Deux mémoires</b> : les derniers échanges avec la personne, et l'historique stocké dans une table.</li><li><b>Un temps pour planifier</b> avant d'agir.</li><li><b>Lire les journaux d'exécution</b> pour comprendre ce que l'agent a fait.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Plusieurs agents : l'orchestrateur</h3><p class="lead">Spécialiser pour mieux contrôler.</p>
+      <ul><li><b>Pourquoi plusieurs agents</b> : consignes courtes, contrôle de l'ordre, mais un coût plus élevé.</li><li><b>L'orchestrateur</b> qui confie le travail à un Qualificateur et à un Scribe.</li><li><b>La passation</b> : chaque agent démarre avec un contexte vide et ne voit que ce qu'on lui transmet.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Vérifier avant d'agir</h3><p class="lead">Ne jamais laisser celui qui écrit se relire seul.</p>
+      <ul><li><b>Un vérificateur indépendant</b>, sur un autre modèle, avec des critères écrits.</li><li><b>Écarter le spam</b> et mettre à jour le statut de la demande.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>L'humain dans la boucle</h3><p class="lead">Aucune réponse ne part sans accord.</p>
+      <ul><li><b>Validation humaine</b> : un courriel avec deux boutons, l'exécution restant en attente.</li><li><b>La règle</b> : un agent n'écrit jamais seul à une adresse saisie dans un formulaire.</li><li><b>Publier</b> le workflow et brancher le workflow d'erreur.</li></ul></div></article>
+    <article class="theme"><div class="n">07</div><div>
+      <h3>Fiabiliser : injection, pannes et coûts</h3><p class="lead">Anticiper ce qui peut mal tourner (en bonus).</p>
+      <ul><li><b>Injection de consignes</b> : quatre lignes de défense, dont un garde-fou en entrée.</li><li><b>Pannes courantes</b> : quota épuisé, format invalide, boucles, avec un modèle de secours.</li><li><b>Le coût d'une demande</b> : environ neuf appels au modèle, et comment le maîtriser.</li></ul></div></article>
+  </div><div class="note"><b>Livrable :</b> le workflow « Accueil · demandes entrantes » exporté, avec les captures de la table, d'un courriel de validation et des journaux d'exécution. <br><b>Accompagnement :</b> <a href="https://systinfoacademy.github.io/AI_Automate/accompagnement/ateliers-autonomie.html">cinq ateliers d'autonomie</a> ont été proposés pour consolider les acquis des séances précédentes avant de poursuivre.</div>
+</section>
+<section class="seance" id="a6">
+  <div class="s-head"><div class="tag">Automatisation · Séance 6 · Semaine 3 · Jour 2</div><h2>RAG, chatbots, GitHub et mise en production</h2><p>Construire un assistant qui répond à partir de vos propres documents, puis le faire tourner sans vous. Fil rouge : les questions des clientes d'Awa, une boutique de pagnes.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Le RAG sans jargon</h3><p class="lead">Comprendre pourquoi un modèle invente et comment lui ouvrir vos documents.</p>
+      <ul><li><b>Le problème</b> : le modèle ne connaît pas vos affaires et invente.</li><li><b>Pourquoi ne pas tout coller</b> dans la consigne : c'est long et cher.</li><li><b>L'idée</b> : un examen à livre ouvert, on va chercher les bons passages avant chaque réponse.</li><li><b>Deux temps</b> : l'ingestion, faite une fois, puis la question, à chaque message.</li><li><b>Découper, transformer en empreinte de sens, ranger</b> dans une base.</li><li><b>Les limites</b> : questions de synthèse, codes et noms propres.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Atelier 1 : ranger la documentation</h3><p class="lead">Alimenter une base de connaissances avec le document d'Awa.</p>
+      <ul><li><b>Le workflow d'ingestion</b> : du fichier sur Google Drive à la base Supabase.</li><li><b>Les trois sous-nœuds</b> du magasin de vecteurs et leurs réglages.</li><li><b>Vérifier le résultat</b> : des morceaux lisibles, une seule fois chacun.</li><li><b>Le piège</b> : relancer l'ingestion double les données, d'où le vidage préalable de la table.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Atelier 2 : le chatbot du service client</h3><p class="lead">Faire répondre un agent à partir de la documentation.</p>
+      <ul><li><b>Un agent et sa fenêtre de discussion</b>.</li><li><b>La documentation comme outil</b> de l'agent.</li><li><b>La consigne système</b> : qui il est, où chercher, quoi répondre, que faire quand il ne sait pas.</li><li><b>Tester</b> avec cinq questions, dont une hors sujet qui doit recevoir « je ne sais pas ».</li><li><b>Ouvrir le chat</b> aux clientes avec un lien public.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Mettre en production</h3><p class="lead">Faire tourner le chatbot sans vous, et savoir quand il tombe.</p>
+      <ul><li><b>Ce que veut dire « en production »</b> : il tourne sans vous et vous prévient en cas de panne.</li><li><b>La liste en sept points</b> : documenter, versionner, tester, réessayer, être prévenu, surveiller, maîtriser les coûts.</li><li><b>Versionner sur GitHub</b> : un dépôt privé avec le workflow exporté et un fichier README.</li><li><b>Un jeu de recette</b> : des questions avec la réponse attendue, à repasser après chaque changement.</li><li><b>Réessayer automatiquement</b> et <b>brancher le workflow d'erreur</b>.</li><li><b>Surveiller les exécutions</b> et <b>maîtriser les coûts</b> d'un message.</li></ul></div></article>
+  </div><div class="note"><b>Livrable :</b> le lien du dépôt GitHub (workflow exporté et README rempli), avec une base sans doublon et un chatbot qui répond juste et dit « je ne sais pas » quand il le faut.</div>
+</section>
+  
+<div class="grp"><small>Partie 2 · Semaines 1 à 3</small><h2>IA Recherche</h2><p>Des fondations des LLM jusqu'à la revue systématique, la méta-analyse, la publication et les figures. Détail complet : <a href="https://systinfoacademy.github.io/AI_Research/">page IA Recherche</a>.</p></div>
+  <section class="seance" id="r1">
+  <div class="s-head"><div class="tag">Recherche · Séance 1 · Semaine 1 · 3 heures</div><h2>Fondations des LLM et prompt engineering scientifique</h2><p>Comprendre comment fonctionne un modèle de langage, reconnaître ses limites et apprendre à lui poser des questions précises et vérifiables.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Repères : l'IA et les LLM</h3><p class="lead">Situer les modèles de langage dans le paysage de l'intelligence artificielle.</p>
+      <ul><li><b>De l'IA aux LLM</b> : une série de poupées russes, de l'IA générale à l'apprentissage automatique puis aux grands modèles de langage.</li><li><b>Prédire ou générer</b> : les deux grandes familles d'usage de l'IA.</li><li><b>Modèle, assistant, outils</b> : trois niveaux à ne pas confondre.</li><li><b>Quelques repères historiques</b> qui expliquent l'essor actuel.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Comment un modèle produit du texte</h3><p class="lead">Lever le mystère du fonctionnement pour mieux anticiper les réponses.</p>
+      <ul><li><b>Les tokens</b> : le modèle ne lit pas des mots mais des fragments de texte.</li><li><b>La prédiction du mot suivant</b> : une génération pas à pas, fondée sur la probabilité.</li><li><b>La température</b> : un curseur entre fiabilité et diversité des réponses.</li><li><b>La fenêtre de contexte</b> : tout ce que le modèle « voit » au moment de répondre.</li><li><b>Ce qu'un LLM est, et ce qu'il n'est pas</b>.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>La référence parfaite qui n'existe pas</h3><p class="lead">Comprendre pourquoi les modèles inventent des sources et comment s'en protéger.</p>
+      <ul><li><b>Les références fantômes</b> : à quoi ressemble une citation inventée.</li><li><b>Pourquoi le modèle invente</b> : il cherche la réponse plausible, pas la réponse vérifiée.</li><li><b>Les trois visages de l'erreur de citation</b>.</li><li><b>Un protocole de vérification en quatre étapes</b> pour contrôler chaque référence.</li><li><b>Réduire le risque dès le prompt</b>.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Des cadres de prompt adaptés à la recherche</h3><p class="lead">Passer d'une demande vague à une consigne structurée et reproductible.</p>
+      <ul><li><b>RCTFE</b> : le socle de tout prompt (rôle, contexte, tâche, format, exemples).</li><li><b>CO-STAR</b> : six questions à se poser avant d'écrire, illustrées par une note pour des décideurs.</li><li><b>Chaîne de pensée</b> : rendre le raisonnement visible, avec ses bonnes pratiques et ses limites.</li><li><b>Arbre de pensée</b> : explorer plusieurs pistes avant de conclure.</li><li><b>Méta-prompting</b> : demander au modèle d'améliorer le prompt lui-même.</li><li><b>Choisir le bon cadre</b> selon la situation.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Comparer Claude, ChatGPT et Gemini</h3><p class="lead">Évaluer les assistants de manière méthodique plutôt qu'à l'impression.</p>
+      <ul><li><b>Un protocole de comparaison reproductible</b> avec un prompt test commun.</li><li><b>Une grille d'évaluation</b> par critères.</li><li><b>Les enseignements</b> : aucun outil n'est le meilleur partout.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>Intégrité scientifique</h3><p class="lead">Utiliser l'IA sans renoncer à la rigueur de la recherche.</p>
+      <ul><li><b>La responsabilité reste humaine</b> : on signe ce que l'on publie.</li><li><b>Sept règles d'or</b> à emporter pour un usage responsable.</li><li><b>Des références à vérifier soi-même</b> pour approfondir.</li></ul></div></article>
+  </div>
+</section>
+<section class="seance" id="r2">
+  <div class="s-head"><div class="tag">Recherche · Séance 2 · Semaine 1 · Atelier pratique</div><h2>Revue systématique assistée avec Consensus</h2><p>Mener une revue de littérature structurée avec un moteur de recherche scientifique alimenté par l'IA, de la question de départ jusqu'au rapport.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Comprendre la revue systématique</h3><p class="lead">Poser les bases d'une méthode rigoureuse et répétable.</p>
+      <ul><li><b>Une méthode répétable</b> qui limite les biais de la revue de littérature classique.</li><li><b>Le vocabulaire essentiel</b> pour suivre la démarche.</li><li><b>Toutes les études n'ont pas le même poids</b> : de l'étude isolée à la méta-analyse.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Découvrir Consensus</h3><p class="lead">Connaître l'outil et la nature des sources interrogées.</p>
+      <ul><li><b>Plus de 400 millions d'articles</b> indexés.</li><li><b>Trois couches de sources</b> à identifier pour juger la fiabilité des résultats.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Formuler une bonne question avec PICO</h3><p class="lead">Transformer une idée en question de recherche claire.</p>
+      <ul><li><b>Le cadre PICO</b> : population, intervention, comparaison, résultat.</li><li><b>Mots-clés ou question complète</b> : explorer d'un côté, conclure de l'autre.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Rechercher et filtrer</h3><p class="lead">Piloter la recherche pour obtenir des études pertinentes.</p>
+      <ul><li><b>Les commandes de la barre de recherche</b>.</li><li><b>Les modes Pro et Deep</b> : question précise ou revue large.</li><li><b>Des filtres écrits en langage naturel</b>.</li><li><b>Le diagramme de sélection</b> : combien d'études ont été retenues, et pourquoi.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Lire et évaluer les résultats</h3><p class="lead">Ne jamais citer un article sans l'avoir compris.</p>
+      <ul><li><b>Lire un résultat en trois zones</b> et repérer les informations clés d'une référence.</li><li><b>Le Consensus Meter</b> : où penche la recherche sur une question.</li><li><b>Remonter à la phrase exacte</b> de l'article pour chaque citation.</li><li><b>Interroger un article</b> avant de le citer.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>Comparer et synthétiser</h3><p class="lead">Faire dialoguer les études entre elles.</p>
+      <ul><li><b>Le tableau comparatif</b> des études retenues.</li><li><b>Cinq raisons pour lesquelles les études divergent</b>.</li></ul></div></article>
+    <article class="theme"><div class="n">07</div><div>
+      <h3>Organiser et exporter</h3><p class="lead">Constituer une base de travail réutilisable.</p>
+      <ul><li><b>Enregistrer les articles</b> dans sa bibliothèque.</li><li><b>Une collection par projet</b>, puis l'export vers ses outils de rédaction.</li></ul></div></article>
+    <article class="theme"><div class="n">08</div><div>
+      <h3>Consensus dans vos autres outils</h3><p class="lead">Relier la recherche scientifique à son assistant habituel.</p>
+      <ul><li><b>Connexion en un clic</b> à un assistant comme ChatGPT.</li><li><b>Ce que l'assistant peut faire</b> grâce à Consensus.</li><li><b>Pour les curieux</b> : un aperçu du serveur MCP et de l'API.</li></ul></div></article>
+    <article class="theme"><div class="n">09</div><div>
+      <h3>Mise en pratique</h3><p class="lead">Appliquer la démarche sur un cas réaliste.</p>
+      <ul><li><b>Cas pratique</b> : une infirmière qui cherche des preuves pour sa pratique.</li><li><b>Atelier de 20 minutes</b> : conduire sa propre recherche.</li><li><b>Quatre points de vigilance</b> : l'IA résume, c'est vous qui jugez.</li></ul></div></article>
+  </div>
+</section>
+<section class="seance" id="r3">
+  <div class="s-head"><div class="tag">Recherche · Séance 3 · Semaine 2 · Samedi</div><h2>Revues systématiques et méta-analyses assistées par l'IA</h2><p>De la question de recherche aux études incluses : cadrer une revue, construire une équation de recherche fiable et sélectionner les études, avec l'IA comme assistante et l'humain comme décideur.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Pourquoi l'IA en revue systématique</h3><p class="lead">Comprendre les enjeux et situer l'apport de l'IA.</p>
+      <ul><li><b>Au sommet des preuves</b> : les revues et méta-analyses guident recommandations et décisions de santé.</li><li><b>Où l'IA intervient</b> dans le déroulement d'une revue.</li><li><b>Revue narrative ou systématique</b> : des outils rapides pour explorer, mais une méthode reproductible pour conclure.</li><li><b>Les cadres de référence</b> : une revue assistée par l'IA garde les mêmes exigences (PRISMA 2020, RAISE).</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Question de recherche et protocole</h3><p class="lead">Cadrer la revue avant de chercher.</p>
+      <ul><li><b>Formuler la question avec PICO</b> et l'affiner, de la question floue à la question précise.</li><li><b>Trois types de prompts</b> pour clarifier, cadrer et valider la question avec un LLM.</li><li><b>Le protocole</b> : fixer la méthode avant de voir les résultats, avec un plan inspiré de PRISMA-P.</li><li><b>Un skill Claude dédié</b> : un mode d'emploi stable pour garder la même méthode d'une étape à l'autre.</li><li><b>Démonstrations et exercice</b> : affiner son propre PICO et rédiger un protocole.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>L'équation de recherche</h3><p class="lead">Chercher de façon sensible, précise et reproductible.</p>
+      <ul><li><b>Sensibilité et précision</b> : ne manquer aucune étude sans noyer l'essentiel.</li><li><b>Choisir ses bases de données</b> : biomédicales et généralistes.</li><li><b>Anatomie d'une équation</b> : des blocs construits avec termes contrôlés et mots libres.</li><li><b>HeTOP</b> : retrouver les bons descripteurs à partir de termes français.</li><li><b>Claude pour assembler l'équation</b>, l'humain gardant la main sur les termes.</li><li><b>Polyglot</b> : traduire l'équation vers d'autres bases, puis la tester.</li><li><b>Valider et documenter</b> : vérifier que des articles clés connus sont retrouvés.</li><li><b>Les limites de l'IA</b> : termes inexistants, références inventées, équation mal calibrée.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Références et sélection des études</h3><p class="lead">Rassembler, dédoublonner puis trier les références.</p>
+      <ul><li><b>Trois outils, trois rôles</b> : Zotero pour centraliser, Rayyan pour trier en aveugle, un LLM en appui.</li><li><b>Rayyan</b> : importer, définir les critères d'éligibilité et sélectionner.</li><li><b>Le screening par LLM</b> : un prompt de sélection testé sur un échantillon.</li><li><b>Exercice</b> : un mini-corpus de 200 références à trier.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Limites, éthique et responsabilité</h3><p class="lead">Ce que l'IA ne remplace pas.</p>
+      <ul><li><b>Les pièges</b> : hallucinations, biais de la littérature, résultats variables.</li><li><b>Déléguer ou garder la main</b> : pour chaque étape, ce que l'IA peut aider à faire et ce que l'humain décide.</li><li><b>Usage éthique et transparence</b> : l'humain reste responsable de la revue et de ses conclusions.</li></ul></div></article>
+  </div><div class="note"><b>Prochaine étape :</b> l'extraction des données avec les outils RAG, puis les statistiques et la méta-analyse.</div>
+</section>
+<section class="seance" id="r4">
+  <div class="s-head"><div class="tag">Recherche · Séance 4 · Semaine 2 · Dimanche</div><h2>Analyse de la littérature et base de connaissances avec le RAG</h2><p>Interroger son propre corpus d'articles avec des outils fondés sur le RAG, en extraire des données comparables et garder la vérification humaine au centre.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Comprendre le RAG</h3><p class="lead">Savoir ce que fait un assistant qui s'appuie sur vos documents.</p>
+      <ul><li><b>Définition</b> : l'outil cherche d'abord les passages utiles dans vos documents, puis répond à partir d'eux.</li><li><b>Les étapes du RAG</b> : découper, indexer, retrouver, répondre.</li><li><b>Chatbot seul ou RAG</b> : réponse issue de la mémoire du modèle ou de vos sources citées.</li><li><b>Ce que le RAG ne garantit pas</b> : il réduit le risque d'invention sans le supprimer.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Le RAG au service de la rédaction</h3><p class="lead">Écrire à partir de ses sources, pas de la mémoire du modèle.</p>
+      <ul><li><b>Pourquoi le RAG compte</b> pour citer avec exactitude.</li><li><b>Section par section</b> : retrouver et vérifier, sans décider des conclusions.</li><li><b>Trois usages au quotidien</b> : synthétiser, comparer, répondre aux relecteurs.</li><li><b>Bon et mauvais usage</b>, avec les règles d'éthique et de transparence en publication.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Les quatre outils</h3><p class="lead">Quatre outils, quatre rôles complémentaires.</p>
+      <ul><li><b>Zotero</b> : la base de connaissances, avec collections, étiquettes, notes et annotations.</li><li><b>SciSpace</b> : dialoguer avec un article et expliquer ses passages difficiles.</li><li><b>NotebookLM</b> : un RAG sur un corpus de sources chargées, avec réponses citées.</li><li><b>Humata</b> : interroger un ou plusieurs PDF avec renvoi aux passages.</li><li><b>Comparer les outils</b> pour choisir selon le besoin.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Extraire et comparer</h3><p class="lead">Passer du PDF au tableau comparatif.</p>
+      <ul><li><b>Le tableau comparatif</b> : une même grille de lecture pour toutes les études.</li><li><b>La grille d'extraction</b> et des prompts types pour extraire les méthodes.</li><li><b>Contrôler cellule par cellule</b> : aucune cellule n'est validée sans le PDF.</li><li><b>Extraction pour une revue systématique</b> : double lecture humaine, l'IA préparant seulement la première extraction.</li><li><b>Démonstrations</b> avec SciSpace, Humata et NotebookLM.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Un assistant documentaire sur votre corpus</h3><p class="lead">Articuler Zotero et le RAG dans la durée.</p>
+      <ul><li><b>De Zotero à l'assistant</b> : collecter, trier, charger.</li><li><b>Entretenir sa base</b> : noms cohérents, pas de doublons, mises à jour.</li><li><b>Limites des versions gratuites</b> : quotas, PDF protégés, confidentialité des données.</li><li><b>Atelier en binômes</b> : charger cinq articles, demander un tableau et poser trois questions.</li></ul></div></article>
+  </div><div class="note"><b>Prochaine étape :</b> les statistiques et la méta-analyse assistées par l'IA, puis la rédaction de l'article.</div>
+</section>
+<section class="seance" id="r5">
+  <div class="s-head"><div class="tag">Recherche · Séance 5 · Semaine 3 · Samedi</div><h2>Méta-analyse, risque de biais et publication assistées par l'IA</h2><p>De la collecte des données à la publication : extraire, évaluer la qualité des études, combiner les résultats, juger la certitude de la preuve, rédiger, réviser et publier avec rigueur et intégrité.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Collecte des données avec Claude et KoboCollect</h3><p class="lead">Extraire les données des études de façon structurée.</p>
+      <ul><li><b>Pourquoi un formulaire d'extraction</b> : une grille unique, comparable d'un relecteur à l'autre.</li><li><b>Que faut-il extraire</b> : caractéristiques des études et données de résultats, dont le tableau 2 × 2 pour les données binaires.</li><li><b>KoboToolbox et KoboCollect</b> : bâtir le formulaire, puis le remplir sur téléphone ou tablette.</li><li><b>Claude pour générer le formulaire</b> à partir d'une description des données à extraire.</li><li><b>Double extraction</b> par deux relecteurs indépendants, avec résolution des désaccords.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Risque de biais : ROBVIS et RobotReviewer</h3><p class="lead">Évaluer la qualité méthodologique des essais inclus.</p>
+      <ul><li><b>Pourquoi évaluer le risque de biais</b> : une étude biaisée fausse l'effet réel d'un traitement.</li><li><b>Quel outil selon le type d'étude</b>, avec l'outil RoB 2 et ses cinq domaines pour les essais randomisés.</li><li><b>Les figures de synthèse</b> : feux tricolores par étude et graphique récapitulatif.</li><li><b>RobotReviewer et ROBVIS</b> : un jugement proposé à partir du PDF, puis les figures.</li><li><b>Une aide, pas un juge</b> : l'IA propose, deux relecteurs décident, puis analyse de sensibilité.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Méta-analyse avec Cursor AI</h3><p class="lead">Combiner les études et lire les résultats sans être programmeur.</p>
+      <ul><li><b>Principe de la méta-analyse</b> : un effet global plus précis à partir de plusieurs études.</li><li><b>Effets fixes ou aléatoires</b> et <b>mesure de l'hétérogénéité</b> (test Q, I² et son interprétation prudente).</li><li><b>Cursor</b> : un éditeur de code assisté par IA, utilisable sans savoir coder.</li><li><b>Du tableau d'extraction au forest plot</b>, puis savoir le lire.</li><li><b>Biais de publication et funnel plot</b>, test d'Egger et analyse de sensibilité.</li><li><b>Le code généré est un brouillon</b> : le vérifier, et conserver le script comme trace de la méthode.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>GRADE avec Claude</h3><p class="lead">Juger la certitude de la preuve.</p>
+      <ul><li><b>Quatre niveaux de certitude</b> : de très faible à élevé.</li><li><b>Cinq facteurs qui dégradent la certitude</b> de la preuve.</li><li><b>Prompt type</b> et démonstration avec Claude à partir des résultats de la méta-analyse.</li><li><b>Le tableau de synthèse des résultats</b> (Summary of Findings).</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Résultats et complétude</h3><p class="lead">Rédiger la section Résultats et vérifier qu'aucun article n'est oublié.</p>
+      <ul><li><b>La section Résultats</b> : présenter les données sans les interpréter, rédigée avec NotebookLM.</li><li><b>Contrôler chaque chiffre</b> : un chiffre faux invalide un article.</li><li><b>ResearchRabbit</b> : explorer le réseau de citations pour retrouver des travaux proches.</li><li><b>Documenter la recherche liée</b> dans le diagramme de flux PRISMA 2020.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>Révision et correction avec Claude</h3><p class="lead">Relire et fiabiliser le manuscrit.</p>
+      <ul><li><b>Ce que Claude relit bien</b> : la forme et la cohérence, pas le fond.</li><li><b>Relecture méthodologique</b> contre la liste PRISMA 2020.</li><li><b>Accepter ou refuser chaque correction</b> : l'auteur reste responsable de chaque phrase.</li></ul></div></article>
+    <article class="theme"><div class="n">07</div><div>
+      <h3>Revue, éthique et intégrité</h3><p class="lead">Publier au bon endroit et dans le respect des règles.</p>
+      <ul><li><b>Choisir une revue avec méthode</b> : adéquation, public, qualité et coût, avec Jane et Springer.</li><li><b>Les revues prédatrices</b> : définition, signes d'alerte, liste de Beall, enjeux pour le chercheur.</li><li><b>Les recommandations de l'ICMJE</b> : pas d'IA auteur, déclaration d'usage, confidentialité du manuscrit.</li><li><b>Plagiat, similarité et détecteurs d'IA</b> : des outils d'aide, jamais des preuves.</li><li><b>Anonymiser un extrait</b> avant de l'envoyer à une IA, puis exercice de préparation de son article.</li></ul></div></article>
+  </div><div class="note"><b>À retenir :</b> collecter avec une grille et une double extraction, vérifier chaque résultat, et déclarer l'usage de l'IA.</div>
+</section>
+<section class="seance" id="r6">
+  <div class="s-head"><div class="tag">Recherche · Séance 6 · Semaine 3 · Dimanche</div><h2>Figures scientifiques et tableaux normalisés avec l'IA</h2><p>Représenter les données avec des figures lisibles, produire des tableaux prêts pour la publication, puis relier tous les outils vus dans des workflows de recherche complets.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Les règles des figures et des tableaux</h3><p class="lead">Poser les règles avant de choisir les outils.</p>
+      <ul><li><b>Pourquoi cela compte</b> : un article se juge d'abord sur ses figures et ses tableaux.</li><li><b>Choisir le bon graphique</b> selon la question posée.</li><li><b>Figure lisible ou illisible</b> : ce qu'il faut éviter et ce qu'il faut faire.</li><li><b>Règles d'un tableau de publication</b> : mise en forme, contenu, notes.</li><li><b>Le rôle de l'IA et ses limites</b> : l'IA exécute, vous contrôlez, elle ne fabrique jamais les données.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>JASP et Alfred : décrire la population</h3><p class="lead">Produire le tableau 1 et les graphiques descriptifs.</p>
+      <ul><li><b>JASP</b> : un logiciel gratuit d'analyse statistique, et son assistant IA Alfred.</li><li><b>Démonstration</b> : les facteurs associés à l'hypertension artérielle, sur une base fictive de 500 adultes.</li><li><b>Le tableau 1</b> des caractéristiques de la population, au format de publication.</li><li><b>Graphiques</b> : diagrammes circulaires et en barres, nuage de points avec droite de régression.</li><li><b>Choisir le bon type de graphique</b> : le même message, plus lisible en barres qu'en camembert.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>JASP et Alfred : analyser</h3><p class="lead">Passer de la description à l'explication.</p>
+      <ul><li><b>Analyse bivariée</b> : quelles variables sont associées à l'HTA, avec le bon test pour chaque type de variable.</li><li><b>Régression logistique multivariée</b> : odds ratios ajustés et qualité du modèle.</li><li><b>Forest plot</b> de la régression.</li><li><b>Paragraphe de résultats</b> rédigé par l'assistant, à comparer chiffre par chiffre aux tableaux.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Claude pour le codage</h3><p class="lead">Faire écrire à Claude les analyses et les figures.</p>
+      <ul><li><b>Utiliser Claude comme assistant de codage</b> pour produire figures et tableaux.</li><li><b>Garder le contrôle</b> : vérifier les sorties plutôt que le seul texte de l'IA.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Napkin AI : schémas et flowcharts</h3><p class="lead">Transformer un texte en visuel scientifique.</p>
+      <ul><li><b>Principe</b> : coller un texte, choisir un visuel, ajuster, exporter.</li><li><b>Trois volets</b> : flowcharts, schémas conceptuels, infographies.</li><li><b>Les figures d'un article, par section</b> et l'outil adapté à chacune.</li><li><b>Exemples</b> : flowchart PRISMA, flux des participants, cadre conceptuel, résumé graphique, chronologie.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>Récapitulatif des workflows</h3><p class="lead">Relier tous les outils du parcours, du protocole à la publication.</p>
+      <ul><li><b>Une règle pour tous</b> : à chaque étape, l'IA propose et l'humain vérifie.</li><li><b>Workflow 1 : revue systématique</b>, de la question au protocole jusqu'à la méta-analyse.</li><li><b>Workflow 2 : étude originale</b>, de la collecte à la traduction du manuscrit.</li><li><b>Workflow 3 : veille et revue narrative</b> : explorer, organiser, interroger, rédiger.</li></ul></div></article>
+  </div><div class="note"><b>À retenir :</b> des figures lisibles, des tableaux normalisés, des résultats vérifiés : l'IA exécute, vous contrôlez chaque résultat.</div>
+</section>
+  
+<div class="grp"><small>Partie 3 · Semaine 7</small><h2>IA Expert · Module 3</h2><p>Fiabiliser un assistant documentaire, puis l'ouvrir à d'autres outils grâce à un connecteur MCP.</p></div>
+  
+<section class="seance" id="w1">
+  <div class="s-head"><div class="tag">Module 3 · Séance 1 · Semaine 7 · Jour 1</div><h2>Recherche hybride, reclassement et ancrage</h2><p>Améliorer l'assistant d'Awa pour qu'il retrouve la bonne information même quand la recherche par le sens se trompe, trie ses résultats, ne répond qu'avec des sources et se mesure sur un jeu de questions.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>La recherche par le sens et ses limites</h3><p class="lead">Savoir ce que la similarité fait bien, et où elle se trompe.</p>
+      <ul><li><b>Sa force</b> : retrouver des passages qui parlent de la même chose avec d'autres mots.</li><li><b>Deux codes, presque le même sens</b> : pourquoi un numéro de commande est mal distingué d'un autre.</li><li><b>Les cinq angles morts</b> de la recherche par le sens.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>La recherche par les mots</h3><p class="lead">Une deuxième façon de chercher, complémentaire.</p>
+      <ul><li><b>Comme l'index d'un livre</b> : retrouver les passages qui contiennent les termes exacts.</li><li><b>Mots contre sens</b> : quelle méthode gagne selon le type de question.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Fusionner deux listes de résultats</h3><p class="lead">Combiner les deux avis en un seul classement.</p>
+      <ul><li><b>Le problème</b> : deux listes, deux classements différents.</li><li><b>Pourquoi additionner les scores ne marche pas</b>, et l'idée des points selon la place.</li><li><b>Exemple pas à pas</b> sur une commande, avec un calculateur de fusion.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Construire la recherche hybride</h3><p class="lead">Passer de l'idée au workflow n8n.</p>
+      <ul><li><b>Qui fait quoi</b> : le modèle d'IA, la base Supabase et n8n.</li><li><b>Découper selon la forme du document</b> et préparer la table des documents.</li><li><b>La fonction de recherche hybride</b> : liste des mots, liste du sens, fusion.</li><li><b>Concevoir à l'envers</b> (de la sortie vers l'entrée) et <b>construire par couches</b>, en testant chaque couche.</li><li><b>Le flux n8n</b> : déclencheur, poids, empreinte, recherche, passages, chat, agent et outil de recherche.</li></ul></div></article>
+    <article class="theme"><div class="n">05</div><div>
+      <h3>Le reclassement</h3><p class="lead">Chercher large, trier serré.</p>
+      <ul><li><b>Pourquoi une seconde lecture</b> des résultats par un modèle.</li><li><b>Qui peut reclasser</b> et comment écrire la consigne de reclassement.</li><li><b>Le contexte</b> que le modèle lit, puis la sélection des cinq meilleurs passages.</li></ul></div></article>
+    <article class="theme"><div class="n">06</div><div>
+      <h3>L'ancrage : ne répondre que sur sources</h3><p class="lead">Empêcher l'assistant d'inventer.</p>
+      <ul><li><b>La recherche répond toujours</b>, même quand l'information n'existe pas.</li><li><b>L'ancrage en trois règles</b>, avec une consigne et une sortie structurée qui force les citations.</li><li><b>Une citation n'est pas une preuve</b> : un contrôleur vérifie que les citations sont valides.</li><li><b>Savoir dire « je n'ai pas cette information »</b> et bloquer la réponse sinon.</li></ul></div></article>
+    <article class="theme"><div class="n">07</div><div>
+      <h3>Mesurer avec un banc d'essai</h3><p class="lead">Remplacer l'impression par des chiffres.</p>
+      <ul><li><b>Pourquoi mesurer</b> et construire un jeu d'évaluation de quinze questions.</li><li><b>Les quatre mesures</b> et <b>où est la panne</b> : recherche, reclassement, ancrage ou mesure.</li><li><b>Un workflow de banc d'essai</b> qui appelle l'assistant question par question et note le résultat.</li><li><b>Lire ses résultats avec prudence</b> avant de conclure.</li></ul></div></article>
+  </div><div class="note"><b>Atelier final :</b> <a href="week7/j1/atelier/">l'atelier de A à Z</a> (pas à pas détaillé, fichiers à télécharger) et <a href="week7/j1/cours.html">le cours interactif de la séance</a>.</div>
+</section>
+
+<section class="seance" id="w2">
+  <div class="s-head"><div class="tag">Module 3 · Séance 2 · Semaine 7 · Jour 2</div><h2>Connecteur MCP : exposer son métier à un assistant</h2><p>Construire un petit serveur MCP « maison », qui permet à un assistant IA d'interroger les commandes d'une boutique de façon cadrée. Fil rouge : les commandes d'Awa.</p></div>
+  <div class="themes">
+    <article class="theme"><div class="n">01</div><div>
+      <h3>Le connecteur MCP</h3><p class="lead">Brancher un assistant IA sur ses propres données et outils.</p>
+      <ul><li><b>Le principe</b> : une prise standard entre un assistant et vos outils.</li><li><b>Un serveur MCP maison</b> qui expose votre propre métier, au lieu d'un connecteur déjà prêt.</li></ul></div></article>
+    <article class="theme"><div class="n">02</div><div>
+      <h3>Les trois briques d'un serveur MCP</h3><p class="lead">Ce qu'un serveur peut proposer à l'assistant.</p>
+      <ul><li><b>Des outils</b> : chercher une commande, lister les commandes en retard.</li><li><b>Une ressource</b> : le catalogue des tarifs, en lecture seule.</li><li><b>Une invite</b> : un modèle de message de relance client, prêt à remplir.</li></ul></div></article>
+    <article class="theme"><div class="n">03</div><div>
+      <h3>Cadrer les accès</h3><p class="lead">Exposer l'utile sans exposer l'essentiel.</p>
+      <ul><li><b>Limiter les champs partagés</b> : le téléphone de la cliente ne sort jamais du serveur.</li><li><b>Citer la source</b> de chaque réponse, par exemple la ligne de la feuille de commandes.</li><li><b>Journaliser à part</b> : les traces ne se mélangent pas aux échanges avec l'assistant.</li></ul></div></article>
+    <article class="theme"><div class="n">04</div><div>
+      <h3>Tester et démontrer</h3><p class="lead">Vérifier le serveur avant de l'ouvrir à l'assistant.</p>
+      <ul><li><b>L'inspecteur MCP</b> pour essayer les outils, la ressource et l'invite.</li><li><b>Démonstration</b> sur les commandes d'Awa du 29 novembre 2026.</li></ul></div></article>
+  </div>
+</section>
+</main>
+<footer>SYSTINFO Academy · IA Expert · Bilan pédagogique 2026-2027 · Mis à jour après la Semaine 7</footer>
+</body>
+</html>
