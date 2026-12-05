@@ -219,15 +219,10 @@ table.pt td:first-child{font-weight:700;color:#4b5a66;width:34%}
 .ab{background:var(--light);border-radius:10px;padding:12px 18px;font-size:18px;line-height:1.35;color:var(--navy)}
 .ab.up{border-radius:10px;padding:12px 18px;flex-direction:row;align-items:center;gap:10px;display:block}
 /* ---- Mouvement : transitions de slide et apparitions (sobre) ---- */
-@keyframes sIn{from{opacity:0}to{opacity:1}}
-@keyframes sInB{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes fadeEl{from{opacity:0}to{opacity:1}}
 @keyframes popEl{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
-.slide.in-f{animation:sIn .5s ease;z-index:2}
-.slide.in-b{animation:sInB .5s ease;z-index:2}
-.slide.leaving{z-index:1;pointer-events:none;animation:none}
 .rise{animation:rise .6s cubic-bezier(.22,.7,.25,1) both;animation-delay:var(--d,0ms)}
 .growx{transform-origin:left center;animation:growX 1s cubic-bezier(.22,.7,.25,1) both;animation-delay:var(--d,250ms)}
 .fadeEl{animation:fadeEl .9s ease both;animation-delay:var(--d,150ms)}
@@ -1574,7 +1569,7 @@ function decorate(el){
 }
 (function(){const s0=show;show=function(i,h){const prev=cur,old=SL[prev]&&SL[prev].el;s0(i,h);const s=SL[cur];
  if(prev!==cur||!s.__dec){s.__dec=1;const el=s.el;el.classList.remove('in-f','in-b');void el.offsetWidth;
-  if(prev!==cur){if(old&&old!==el){old.classList.add('active','leaving');clearTimeout(old.__lt);old.__lt=setTimeout(()=>{old.classList.remove('leaving');if(SL[cur].el!==old)old.classList.remove('active')},560)}el.classList.add(cur>prev?'in-f':'in-b')}
+  if(prev!==cur){SL.forEach((x,k)=>{if(k!==cur)x.el.classList.remove('active','leaving')})}
   try{decorate(el)}catch(e){console.warn('decorate',e)}}}})();
 
 /* ---- Zoom d'un nœud : un clic l'ouvre, un clic ailleurs (ou Échap) le ferme ---- */
