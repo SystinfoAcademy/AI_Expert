@@ -1,0 +1,473 @@
+{
+  "name": "EXP-M4-S1 · orchestrateur v1 (équipe, sans code)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Orchestrateur v1 · l’équipe\n\nPlanificateur › Split Out › Exécuter (une fois par tâche) › Rassembler › Note.\n\n**À faire** :\n1. *Exécuter* : choisir le workflow **exécutant**.\n2. Les trois *Gemini* : votre identifiant Google Gemini.\n3. **Test manuel › Execute workflow**.\n\n`config = equipe` : pas de relecture. **La contradiction de CMD-0490 passe : c’est voulu.**",
+        "height": 420,
+        "width": 520,
+        "color": 4
+      },
+      "id": "n1-80dba0",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n2-71edb6",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-demande",
+              "name": "demande",
+              "value": "Prépare la note de la semaine : l’état de chaque commande du journal, la disponibilité des tissus à surveiller, et un message pour chaque cliente dont la commande est à risque.",
+              "type": "string"
+            },
+            {
+              "id": "a-tissus",
+              "name": "tissus",
+              "value": "WX-2054, WX-2057",
+              "type": "string"
+            },
+            {
+              "id": "a-journal",
+              "name": "journal",
+              "value": "CMD-0405 · Fatim O. · pagne wax WX-2041, 2 pièces · livrée le 12 novembre à Ouagadougou.\nCMD-0406 · Salif D. · tenue simple en wax · couture terminée · à retirer en boutique.\nCMD-0407 · Aminata S. · boubou en bazin brodé · acompte reçu le 18 novembre · en couture.\nCMD-0408 · Mariam K. · robe en bazin brodé · acompte reçu · en couture, prête le 26 novembre.\nCMD-0418 · Ousmane B. · 12 tenues d’association · en attente de toutes les mesures.\nCMD-0480 · Ibrahim T. · boubou simple en wax · terminé et livré · livrée le 14 novembre.\nCMD-0484 · Rasmata Z. · pagne Faso Dan Fani FDF-310 · envoi par car vers Bobo-Dioulasso.\nCMD-0490 · Aïcha B. · 3 pagnes wax WX-2054 · acompte reçu le 24 novembre · livraison promise avant le 3 décembre.",
+              "type": "string"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "equipe",
+              "type": "string"
+            },
+            {
+              "id": "a-panne",
+              "name": "panne",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a-humain",
+              "name": "humain",
+              "value": "oui",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n3-83c40f",
+      "name": "Données d’essai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Demande : {{ $('Données d’essai').first().json.demande }}\n\nJournal des commandes :\n{{ $('Données d’essai').first().json.journal }}\n\nTissus à surveiller : {{ $('Données d’essai').first().json.tissus }}\n\nDécoupe la demande en tâches indépendantes, une par ligne :\n- une tâche de type « commande » pour chaque commande concernée par la demande (cible = son code CMD-…) ;\n- une tâche de type « stock » pour chaque tissu concerné (cible = sa référence).\nNumérote les tâches à partir de 1 (id). Pour chacune, écris la question à poser à l’outil de recherche, par exemple « Où en est CMD-0408 ? » ou « Le wax WX-2054 est-il en stock, et quand est le réassort ? ». N’invente aucune tâche : seulement ce que la demande couvre.",
+        "hasOutputParser": true
+      },
+      "id": "n4-a46f87",
+      "name": "Planificateur",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        900,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n5-38cc0d",
+      "name": "Gemini planificateur",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        900,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"taches\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"id\": {\n            \"type\": \"integer\"\n          },\n          \"type\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"commande\",\n              \"stock\"\n            ]\n          },\n          \"cible\": {\n            \"type\": \"string\"\n          },\n          \"question\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"id\",\n          \"type\",\n          \"cible\",\n          \"question\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"taches\"\n  ]\n}"
+      },
+      "id": "n6-9b9bbb",
+      "name": "Plan (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1100,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.taches",
+        "options": {}
+      },
+      "id": "n7-ca9f1a",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DE_LEXECUTANT",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "type": "={{ $json.type }}",
+            "cible": "={{ $json.cible }}",
+            "question": "={{ $json.question }}",
+            "remarque": "",
+            "panne": "={{ $('Données d’essai').first().json.panne }}",
+            "config": "={{ $('Données d’essai').first().json.config }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "remarque",
+              "displayName": "remarque",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "panne",
+              "displayName": "panne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "n8-2788b7",
+      "name": "Exécuter",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1380,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-ligne",
+              "name": "ligne",
+              "value": "=[{{ $json.id }}] {{ $json.cible }} ({{ $json.statut }}) : {{ $json.constat }}",
+              "type": "string"
+            },
+            {
+              "id": "a-essais_n",
+              "name": "essais_n",
+              "value": "={{ Number($json.essais) || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "a-un",
+              "name": "un",
+              "value": "1",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n9-0cd656",
+      "name": "Ligne",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1860,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "ligne",
+              "separateBy": "\n"
+            },
+            {
+              "aggregation": "sum",
+              "field": "essais_n"
+            },
+            {
+              "aggregation": "sum",
+              "field": "un"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n10-85e27a",
+      "name": "Résultats",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        2100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu es l’assistante d’Awa Pagnes. Rédige la note de la semaine à partir de ces résultats seulement, sans connaissance générale.\n\nRésultats :\n{{ $('Résultats').first().json.concatenated_ligne }}\n\nFormat : un paragraphe par commande (état, avec le numéro du résultat entre crochets), puis la liste des tissus à réassortir. Pour toute tâche dont le statut est échec, ne dis rien du fond : liste-la dans une section « Non traité » avec sa raison. N’invente rien.",
+        "hasOutputParser": false
+      },
+      "id": "n11-64c953",
+      "name": "Note",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2340,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n12-924cbc",
+      "name": "Gemini note",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Données d’essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini planificateur": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Données d’essai": {
+      "main": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planificateur": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Exécuter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exécuter": {
+      "main": [
+        [
+          {
+            "node": "Ligne",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ligne": {
+      "main": [
+        [
+          {
+            "node": "Résultats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini note": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Note",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résultats": {
+      "main": [
+        [
+          {
+            "node": "Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,291 @@
+{
+  "name": "EXP-M4-S1 · recherche_documentation (atelier)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## recherche_documentation\n\nL’outil de recherche des agents. Il reçoit une **référence exacte** (CMD-0408, WX-2054…), lit l’onglet **documents** de la feuille, ne garde que les lignes qui la contiennent et les renvoie numérotées [1], [2]…\n\n**À faire** : choisir votre compte Google et la feuille dans *Lire les documents*, puis **publier** ce workflow.",
+        "height": 300,
+        "width": 460,
+        "color": 4
+      },
+      "id": "s0",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "reference",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "s1",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "s2",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-ref",
+              "name": "reference",
+              "value": "CMD-0408",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "s3",
+      "name": "Données d’essai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "s4",
+      "name": "Lire les documents",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        680,
+        280
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ $json.texte }}",
+              "rightValue": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.reference }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "s5",
+      "name": "Garder les passages",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        280
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-passage",
+              "name": "passage",
+              "value": "={{ $json.texte ? '[' + ($itemIndex + 1) + '] ' + $json.texte : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "s6",
+      "name": "Numéroter",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "passage",
+              "separateBy": "\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "s7",
+      "name": "Rassembler",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        1400,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-passages",
+              "name": "passages",
+              "value": "={{ $json.concatenated_passage ? $json.concatenated_passage : 'Aucun passage trouvé pour cette référence.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "s8",
+      "name": "Sortie",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1640,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Données d’essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Données d’essai": {
+      "main": [
+        [
+          {
+            "node": "Lire les documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Lire les documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les documents": {
+      "main": [
+        [
+          {
+            "node": "Garder les passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Garder les passages": {
+      "main": [
+        [
+          {
+            "node": "Numéroter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Numéroter": {
+      "main": [
+        [
+          {
+            "node": "Rassembler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rassembler": {
+      "main": [
+        [
+          {
+            "node": "Sortie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

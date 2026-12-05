@@ -1,0 +1,1081 @@
+{
+  "name": "EXP-M4-S1 · tâche relue (sous-workflow : exécutant + vérificateur, sans code)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Tâche relue (sous-workflow)\n\nAppelle l’**exécutant**, puis relit son résultat : **contrôle mécanique** (If), **vérificateur** (second modèle), **un seul réessai** avec la raison, sinon statut *échec*.\n\n`config = equipe` : pas de relecture.\n\n**À faire** :\n1. *Exécuter* et *Réessayer* : choisir le workflow **exécutant**.\n2. *Gemini vérificateur* (×2) : votre identifiant Google Gemini.\n3. *Noter…* (×3) : identifiant du document Google Sheets, compte Google.\n4. **Publier**.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      },
+      "id": "n1-0d4cf6",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "cible",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            },
+            {
+              "name": "config",
+              "type": "string"
+            },
+            {
+              "name": "panne",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n2-484cd0",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n3-287dd5",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        420,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-id",
+              "name": "id",
+              "value": "9",
+              "type": "string"
+            },
+            {
+              "id": "a-type",
+              "name": "type",
+              "value": "stock",
+              "type": "string"
+            },
+            {
+              "id": "a-cible",
+              "name": "cible",
+              "value": "WX-2054",
+              "type": "string"
+            },
+            {
+              "id": "a-question",
+              "name": "question",
+              "value": "Le wax WX-2054 est-il en stock, et quand est le réassort ?",
+              "type": "string"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "equipe+verif+arbitre",
+              "type": "string"
+            },
+            {
+              "id": "a-panne",
+              "name": "panne",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n4-374b4d",
+      "name": "Données d’essai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DE_LEXECUTANT",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.id }}",
+            "type": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.type }}",
+            "cible": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.cible }}",
+            "question": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.question }}",
+            "remarque": "",
+            "panne": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.panne }}",
+            "config": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.config }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "remarque",
+              "displayName": "remarque",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "panne",
+              "displayName": "panne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "n5-9c8905",
+      "name": "Exécuter",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.config }}",
+              "rightValue": "equipe",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n6-4983b0",
+      "name": "Relecture ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($('Exécuter').first().json) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n7-a714f8",
+      "name": "Résultat (sans relecture)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Exécuter').first().json.resultat }}",
+              "rightValue": "repondu",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Exécuter').first().json.nb_citations }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n8-829312",
+      "name": "Contrôle",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($('Exécuter').first().json) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n9-7f3ecc",
+      "name": "Résultat (non contrôlé)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu es un vérificateur indépendant.\n\nConstat de l’exécutant :\n{{ $('Exécuter').first().json.constat }}\n\nCitations (numéro du passage et extrait) :\n{{ $('Exécuter').first().json.citations }}\n\nChaque affirmation du constat est-elle bien soutenue, exactement, par les extraits cités (même nombre, même date, même code) ? verdict = valide si oui, invalide sinon, avec une raison courte.",
+        "hasOutputParser": true
+      },
+      "id": "n10-82ec7a",
+      "name": "Vérificateur",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1380,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n11-0fbb1d",
+      "name": "Gemini vérificateur",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"verdict\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"valide\",\n        \"invalide\"\n      ]\n    },\n    \"raison\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"verdict\",\n    \"raison\"\n  ]\n}"
+      },
+      "id": "n12-811a70",
+      "name": "Verdict (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1580,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.output.verdict }}",
+              "rightValue": "valide",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n13-c27488",
+      "name": "Valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1620,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Exécuter').first().json.id }}",
+            "verification": "valide"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "verification",
+              "displayName": "verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n14-4fa953",
+      "name": "Noter valide",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify(Object.assign({}, $('Exécuter').first().json, { verification: 'valide' })) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n15-ad4ebf",
+      "name": "Résultat (valide)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DE_LEXECUTANT",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Exécuter').first().json.id }}",
+            "type": "={{ $('Exécuter').first().json.type }}",
+            "cible": "={{ $('Exécuter').first().json.cible }}",
+            "question": "={{ $('Exécuter').first().json.question }}",
+            "remarque": "={{ $('Vérificateur').first().json.output.raison }}",
+            "panne": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.panne }}",
+            "config": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.config }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "remarque",
+              "displayName": "remarque",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "panne",
+              "displayName": "panne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "n16-fe89bf",
+      "name": "Réessayer",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1860,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu es un vérificateur indépendant.\n\nConstat de l’exécutant :\n{{ $('Réessayer').first().json.constat }}\n\nCitations (numéro du passage et extrait) :\n{{ $('Réessayer').first().json.citations }}\n\nChaque affirmation du constat est-elle bien soutenue, exactement, par les extraits cités (même nombre, même date, même code) ? verdict = valide si oui, invalide sinon, avec une raison courte.",
+        "hasOutputParser": true
+      },
+      "id": "n17-db04e2",
+      "name": "Vérificateur 2",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2100,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n18-a801f8",
+      "name": "Gemini vérificateur 2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"verdict\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"valide\",\n        \"invalide\"\n      ]\n    },\n    \"raison\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"verdict\",\n    \"raison\"\n  ]\n}"
+      },
+      "id": "n19-dbb4cd",
+      "name": "Verdict 2 (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2300,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.output.verdict }}",
+              "rightValue": "valide",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n20-ecbf91",
+      "name": "Valide 2 ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2340,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Réessayer').first().json.id }}",
+            "verification": "valide"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "verification",
+              "displayName": "verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n21-a0a61f",
+      "name": "Noter valide 2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2580,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify(Object.assign({}, $('Réessayer').first().json, { verification: 'valide' })) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n22-ca6abd",
+      "name": "Résultat (valide après réessai)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Exécuter').first().json.id }}",
+            "statut": "échec",
+            "verification": "invalide"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "verification",
+              "displayName": "verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n23-1b3372",
+      "name": "Noter échec",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2580,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify(Object.assign({}, $('Exécuter').first().json, { statut: 'échec', verification: 'invalide', constat: 'Non vérifié après réessai : ' + $('Vérificateur 2').first().json.output.raison })) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n24-3f0d32",
+      "name": "Résultat (échec)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2820,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Données d’essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Exécuter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Données d’essai": {
+      "main": [
+        [
+          {
+            "node": "Exécuter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exécuter": {
+      "main": [
+        [
+          {
+            "node": "Relecture ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relecture ?": {
+      "main": [
+        [
+          {
+            "node": "Contrôle",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Résultat (sans relecture)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle": {
+      "main": [
+        [
+          {
+            "node": "Vérificateur",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Résultat (non contrôlé)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini vérificateur": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Vérificateur",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verdict (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Vérificateur",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérificateur": {
+      "main": [
+        [
+          {
+            "node": "Valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valide ?": {
+      "main": [
+        [
+          {
+            "node": "Noter valide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Réessayer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter valide": {
+      "main": [
+        [
+          {
+            "node": "Résultat (valide)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini vérificateur 2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Vérificateur 2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verdict 2 (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Vérificateur 2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Réessayer": {
+      "main": [
+        [
+          {
+            "node": "Vérificateur 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérificateur 2": {
+      "main": [
+        [
+          {
+            "node": "Valide 2 ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valide 2 ?": {
+      "main": [
+        [
+          {
+            "node": "Noter valide 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Noter échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter valide 2": {
+      "main": [
+        [
+          {
+            "node": "Résultat (valide après réessai)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter échec": {
+      "main": [
+        [
+          {
+            "node": "Résultat (échec)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

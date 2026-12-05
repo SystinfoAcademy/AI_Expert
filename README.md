@@ -1,5 +1,10 @@
-# Atelier IA Expert · Module 3 · Recherche hybride, reclassement et ancrage
+# SYSTINFO Academy · IA Expert
 
-SYSTINFO Academy. Atelier pas à pas : `index.html` (la page de l'atelier, fichiers à télécharger intégrés).
+Récapitulatif du parcours (`index.html`) et, pour chaque semaine, le cours interactif et l'atelier pas à pas.
+
+| Semaine | Cours | Atelier |
+|---|---|---|
+| 7 · Recherche hybride, reclassement et ancrage | `week7/j1/cours.html` | `week7/j1/atelier/` |
+| 8 · Orchestrer plusieurs agents à l'échelle | `week8/j1/cours.html` | `week8/j1/atelier/` |
 
 Cas fictif : Awa Pagnes, boutique de pagnes à Ouagadougou. Aucune clé ni donnée réelle dans ce dépôt.

@@ -1,0 +1,657 @@
+{
+  "name": "EXP-M4-S1 · exécutant (sous-workflow, sans code)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Exécutant (sous-workflow)\n\nUne tâche par appel : il cherche avec l’outil recherche_documentation, rend un JSON (statut, constat, citations) et écrit sa ligne dans l’onglet **tableau**.\n\n**À faire** :\n1. *recherche_documentation* : choisir le workflow recherche_documentation (publié).\n2. *Gemini* : choisir votre identifiant Google Gemini.\n3. *Écrire la ligne* : coller l’identifiant du document Google Sheets, choisir votre compte Google.\n4. **Publier** ce workflow (sinon « Workflow is not active »).\n\n**Interrupteur de panne** : tant que le champ `panne` est vide, il ne fait rien. Il sert à la partie 4.",
+        "height": 400,
+        "width": 460,
+        "color": 4
+      },
+      "id": "n1-e34995",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "cible",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            },
+            {
+              "name": "remarque",
+              "type": "string"
+            },
+            {
+              "name": "panne",
+              "type": "string"
+            },
+            {
+              "name": "config",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n2-aac7ec",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n3-c5498f",
+      "name": "Test manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        420,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-id",
+              "name": "id",
+              "value": "4",
+              "type": "string"
+            },
+            {
+              "id": "a-type",
+              "name": "type",
+              "value": "commande",
+              "type": "string"
+            },
+            {
+              "id": "a-cible",
+              "name": "cible",
+              "value": "CMD-0408",
+              "type": "string"
+            },
+            {
+              "id": "a-question",
+              "name": "question",
+              "value": "Où en est CMD-0408 ?",
+              "type": "string"
+            },
+            {
+              "id": "a-remarque",
+              "name": "remarque",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a-panne",
+              "name": "panne",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "equipe",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n4-d4ef88",
+      "name": "Données d’essai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.panne }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.cible }}",
+              "rightValue": "={{ $json.panne }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n5-6c0b21",
+      "name": "Panne ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ \"Panne simulée sur la tâche \" + $json.cible }}"
+      },
+      "id": "n6-4acdb2",
+      "name": "Panne simulée",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tâche n° {{ $json.id }} ({{ $json.type }}) : {{ $json.question }}{{ $json.remarque ? '\\nRemarque du vérificateur, à prendre en compte : ' + $json.remarque : '' }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Tu es l’exécutant d’une équipe d’agents d’Awa Pagnes. On te donne UNE seule tâche.\nAppelle l’outil recherche_documentation avec la référence exacte de la tâche (CMD-… ou WX-…), une référence par appel : il renvoie des passages numérotés [1], [2]…\n\n1. Réponds uniquement à partir des passages. Aucune connaissance générale.\n2. Si les passages ne contiennent pas la réponse, mets statut = non_trouve, constat = « Information absente des documents. » et ne cite rien.\n3. Sinon statut = repondu ; le constat tient en une phrase ; chaque citation donne le numéro du passage et un extrait recopié mot pour mot.\n4. Ne parle d’aucune autre tâche.",
+          "maxIterations": 5
+        }
+      },
+      "id": "n7-a0b81c",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        900,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n8-053fd7",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        900,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"statut\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"repondu\",\n        \"non_trouve\"\n      ]\n    },\n    \"constat\": {\n      \"type\": \"string\"\n    },\n    \"citations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"passage\": {\n            \"type\": \"integer\"\n          },\n          \"extrait\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"passage\",\n          \"extrait\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"statut\",\n    \"constat\",\n    \"citations\"\n  ]\n}"
+      },
+      "id": "n9-5dcc3a",
+      "name": "Résultat (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1140,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "name": "recherche_documentation",
+        "description": "Cherche dans les documents d’Awa Pagnes (catalogue et journal des commandes). À utiliser pour toute question sur une commande (CMD-…) ou un tissu (WX-…, BZ-…, FDF-…, KD-…). Donne UNE référence exacte à la fois.",
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DU_WORKFLOW_RECHERCHE_DOCUMENTATION",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "reference": "={{ $fromAI('reference', 'La référence exacte à chercher, par exemple CMD-0408 ou WX-2054', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "n10-d444d7",
+      "name": "recherche_documentation",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-id",
+              "name": "id",
+              "value": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "a-type",
+              "name": "type",
+              "value": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.type }}",
+              "type": "string"
+            },
+            {
+              "id": "a-cible",
+              "name": "cible",
+              "value": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.cible }}",
+              "type": "string"
+            },
+            {
+              "id": "a-question",
+              "name": "question",
+              "value": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.question }}",
+              "type": "string"
+            },
+            {
+              "id": "a-statut",
+              "name": "statut",
+              "value": "fait",
+              "type": "string"
+            },
+            {
+              "id": "a-resultat",
+              "name": "resultat",
+              "value": "={{ $json.output.statut }}",
+              "type": "string"
+            },
+            {
+              "id": "a-constat",
+              "name": "constat",
+              "value": "={{ $json.output.constat }}",
+              "type": "string"
+            },
+            {
+              "id": "a-citations",
+              "name": "citations",
+              "value": "={{ JSON.stringify($json.output.citations) }}",
+              "type": "string"
+            },
+            {
+              "id": "a-nb_citations",
+              "name": "nb_citations",
+              "value": "={{ $json.output.citations.length }}",
+              "type": "number"
+            },
+            {
+              "id": "a-verification",
+              "name": "verification",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a-essais",
+              "name": "essais",
+              "value": "={{ ($('Trigger').isExecuted ? $('Trigger') : $('Données d’essai')).first().json.remarque ? 2 : 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n11-413be3",
+      "name": "Mise en forme",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "type": "={{ $json.type }}",
+            "cible": "={{ $json.cible }}",
+            "question": "={{ $json.question }}",
+            "statut": "={{ $json.statut }}",
+            "resultat": "={{ $json.resultat }}",
+            "constat": "={{ $json.constat }}",
+            "citations": "={{ $json.citations }}",
+            "verification": "={{ $json.verification }}",
+            "essais": "={{ $json.essais }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "resultat",
+              "displayName": "resultat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "constat",
+              "displayName": "constat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "citations",
+              "displayName": "citations",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "verification",
+              "displayName": "verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "essais",
+              "displayName": "essais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n12-735738",
+      "name": "Écrire la ligne",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1380,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($('Mise en forme').first().json) }}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n13-9bfa2e",
+      "name": "Sortie",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1620,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Test manuel": {
+      "main": [
+        [
+          {
+            "node": "Données d’essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Données d’essai": {
+      "main": [
+        [
+          {
+            "node": "Panne ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Panne ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Panne ?": {
+      "main": [
+        [
+          {
+            "node": "Panne simulée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résultat (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "recherche_documentation": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Mise en forme",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mise en forme": {
+      "main": [
+        [
+          {
+            "node": "Écrire la ligne",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Écrire la ligne": {
+      "main": [
+        [
+          {
+            "node": "Sortie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

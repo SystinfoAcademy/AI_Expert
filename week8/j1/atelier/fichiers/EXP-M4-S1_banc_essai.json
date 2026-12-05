@@ -1,0 +1,433 @@
+{
+  "name": "EXP-M4-S1 · banc d’essai de l’équipe (sans code)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Banc d’essai de l’équipe\n\nLit les 12 cas dans l’onglet qui porte le nom de la configuration, lance l’équipe pour chacun, mesure la durée et écrit la note, la durée, le nombre de tâches et d’essais dans la même ligne.\n\n**À faire** :\n1. Importez `feuille_equipe_awa.xlsx` dans Google Sheets, copiez l’identifiant du document.\n2. *Lire les cas* et *Écrire le résultat* : collez l’identifiant, choisissez votre compte Google.\n3. *Appeler l’équipe* : choisissez l’**orchestrateur appelable** (publié).\n4. Nœud *Config* : `seul`, `equipe` ou `equipe+verif+arbitre`.\n\nLancez les trois configurations **une par une**. Le jugement (colonnes M à O) reste à la main.",
+        "height": 420,
+        "width": 520,
+        "color": 4
+      },
+      "id": "n1-f29e19",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n2-41e083",
+      "name": "Lancer le banc d’essai",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "equipe+verif+arbitre",
+              "type": "string"
+            },
+            {
+              "id": "a-humain",
+              "name": "humain",
+              "value": "non",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n3-387eee",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.config }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "n4-1ab15b",
+      "name": "Lire les cas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        900,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "n5-3535a8",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-debut",
+              "name": "debut",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n6-a445a2",
+      "name": "Début",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DE_LORCHESTRATEUR_APPELABLE",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "demande": "={{ $json.demande }}",
+            "tissus": "={{ $json.tissus }}",
+            "panne": "={{ $json.panne }}",
+            "humain": "={{ $('Config').first().json.humain }}",
+            "config": "={{ $('Config').first().json.config }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "demande",
+              "displayName": "demande",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "tissus",
+              "displayName": "tissus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "panne",
+              "displayName": "panne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "humain",
+              "displayName": "humain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "n7-ad93a1",
+      "name": "Appeler l’équipe",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1620,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-duree_min",
+              "name": "duree_min",
+              "value": "={{ Math.round($now.diff(DateTime.fromISO($('Début').first().json.debut), 'minutes').minutes * 10) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n8-5bfe59",
+      "name": "Fin",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1860,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.config }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "cas": "={{ $('Loop Over Items').item.json.cas }}",
+            "note": "={{ $json.note }}",
+            "duree_min": "={{ $json.duree_min }}",
+            "nb_taches": "={{ $json.nb_taches }}",
+            "essais_total": "={{ $json.essais_total }}",
+            "config": "={{ $json.config }}"
+          },
+          "matchingColumns": [
+            "cas"
+          ],
+          "schema": [
+            {
+              "id": "cas",
+              "displayName": "cas",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "duree_min",
+              "displayName": "duree_min",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nb_taches",
+              "displayName": "nb_taches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "essais_total",
+              "displayName": "essais_total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n9-97cecb",
+      "name": "Écrire le résultat",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2100,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Lancer le banc d’essai": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Lire les cas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les cas": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Début",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Début": {
+      "main": [
+        [
+          {
+            "node": "Appeler l’équipe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appeler l’équipe": {
+      "main": [
+        [
+          {
+            "node": "Fin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fin": {
+      "main": [
+        [
+          {
+            "node": "Écrire le résultat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Écrire le résultat": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

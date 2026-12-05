@@ -1,0 +1,1269 @@
+{
+  "name": "EXP-M4-S1 · orchestrateur appelable (banc d’essai, sans attente humaine, sans code)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Orchestrateur appelable\n\nLa v3 sans fenêtre de test, **sans attente humaine par défaut**, appelée par le **banc d’essai**. Ajoute la config `seul` : un agent unique fait toute la note.\n\nEntrées : demande · tissus · config · panne · humain.\nSorties : note · nb_taches · essais_total · config.\n\n**À faire** : comme la v3, puis **publier**.",
+        "height": 420,
+        "width": 520,
+        "color": 4
+      },
+      "id": "n1-8fb77a",
+      "name": "Lisez-moi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "demande",
+              "type": "string"
+            },
+            {
+              "name": "tissus",
+              "type": "string"
+            },
+            {
+              "name": "config",
+              "type": "string"
+            },
+            {
+              "name": "panne",
+              "type": "string"
+            },
+            {
+              "name": "humain",
+              "type": "string"
+            },
+            {
+              "name": "journal",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n2-80766b",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-demande",
+              "name": "demande",
+              "value": "={{ $json.demande }}",
+              "type": "string"
+            },
+            {
+              "id": "a-tissus",
+              "name": "tissus",
+              "value": "={{ $json.tissus }}",
+              "type": "string"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "={{ $json.config || 'equipe+verif+arbitre' }}",
+              "type": "string"
+            },
+            {
+              "id": "a-panne",
+              "name": "panne",
+              "value": "={{ $json.panne }}",
+              "type": "string"
+            },
+            {
+              "id": "a-humain",
+              "name": "humain",
+              "value": "={{ $json.humain || 'non' }}",
+              "type": "string"
+            },
+            {
+              "id": "a-journal",
+              "name": "journal",
+              "value": "={{ $json.journal || \"CMD-0405 · Fatim O. · pagne wax WX-2041, 2 pièces · livrée le 12 novembre à Ouagadougou.\\nCMD-0406 · Salif D. · tenue simple en wax · couture terminée · à retirer en boutique.\\nCMD-0407 · Aminata S. · boubou en bazin brodé · acompte reçu le 18 novembre · en couture.\\nCMD-0408 · Mariam K. · robe en bazin brodé · acompte reçu · en couture, prête le 26 novembre.\\nCMD-0418 · Ousmane B. · 12 tenues d’association · en attente de toutes les mesures.\\nCMD-0480 · Ibrahim T. · boubou simple en wax · terminé et livré · livrée le 14 novembre.\\nCMD-0484 · Rasmata Z. · pagne Faso Dan Fani FDF-310 · envoi par car vers Bobo-Dioulasso.\\nCMD-0490 · Aïcha B. · 3 pagnes wax WX-2054 · acompte reçu le 24 novembre · livraison promise avant le 3 décembre.\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n3-ef8363",
+      "name": "Données d’essai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.config }}",
+              "rightValue": "seul",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n4-21bb58",
+      "name": "Seul ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.demande }}\n\nJournal des commandes :\n{{ $json.journal }}\n\nTissus à surveiller : {{ $json.tissus }}",
+        "options": {
+          "systemMessage": "Tu es l’assistante d’Awa Pagnes. Prépare la note demandée. Cherche avec l’outil recherche_documentation autant que nécessaire. Réponds uniquement à partir des passages. Une section par commande, puis les tissus à réassortir. N’invente rien.",
+          "maxIterations": 25
+        }
+      },
+      "id": "n5-c864ae",
+      "name": "Agent seul",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        -200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n6-81e6b9",
+      "name": "Gemini agent seul",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "name": "recherche_documentation",
+        "description": "Cherche dans les documents d’Awa Pagnes (catalogue et journal des commandes). À utiliser pour toute question sur une commande (CMD-…) ou un tissu (WX-…, BZ-…, FDF-…, KD-…). Donne UNE référence exacte à la fois.",
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DU_WORKFLOW_RECHERCHE_DOCUMENTATION",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "reference": "={{ $fromAI('reference', 'La référence exacte à chercher, par exemple CMD-0408 ou WX-2054', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "n7-a19915",
+      "name": "recherche_documentation",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-note",
+              "name": "note",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "a-nb_taches",
+              "name": "nb_taches",
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "id": "a-essais_total",
+              "name": "essais_total",
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "={{ $('Données d’essai').first().json.config }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n8-ecd7a0",
+      "name": "Sortie (seul)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1620,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "clear": "wholeSheet",
+        "keepFirstRow": true
+      },
+      "id": "n9-720efb",
+      "name": "Vider le tableau",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1140,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Demande : {{ $('Données d’essai').first().json.demande }}\n\nJournal des commandes :\n{{ $('Données d’essai').first().json.journal }}\n\nTissus à surveiller : {{ $('Données d’essai').first().json.tissus }}\n\nDécoupe la demande en tâches indépendantes, une par ligne :\n- une tâche de type « commande » pour chaque commande concernée par la demande (cible = son code CMD-…) ;\n- une tâche de type « stock » pour chaque tissu concerné (cible = sa référence).\nNumérote les tâches à partir de 1 (id). Pour chacune, écris la question à poser à l’outil de recherche, par exemple « Où en est CMD-0408 ? » ou « Le wax WX-2054 est-il en stock, et quand est le réassort ? ». N’invente aucune tâche : seulement ce que la demande couvre.",
+        "hasOutputParser": true
+      },
+      "id": "n10-ec8f13",
+      "name": "Planificateur",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1380,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n11-660c30",
+      "name": "Gemini planificateur",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"taches\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"id\": {\n            \"type\": \"integer\"\n          },\n          \"type\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"commande\",\n              \"stock\"\n            ]\n          },\n          \"cible\": {\n            \"type\": \"string\"\n          },\n          \"question\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"id\",\n          \"type\",\n          \"cible\",\n          \"question\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"taches\"\n  ]\n}"
+      },
+      "id": "n12-0564e7",
+      "name": "Plan (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1580,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.taches",
+        "options": {}
+      },
+      "id": "n13-14f7ba",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1620,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "id": "n14-525609",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1860,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "REMPLACER_PAR_LID_DE_LA_TACHE_RELUE",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "type": "={{ $json.type }}",
+            "cible": "={{ $json.cible }}",
+            "question": "={{ $json.question }}",
+            "config": "={{ $('Données d’essai').first().json.config }}",
+            "panne": "={{ $('Données d’essai').first().json.panne }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "config",
+              "displayName": "config",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "panne",
+              "displayName": "panne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "n15-158ca0",
+      "name": "Exécuter",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2100,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Limit').item.json.id }}",
+            "type": "={{ $('Limit').item.json.type }}",
+            "cible": "={{ $('Limit').item.json.cible }}",
+            "question": "={{ $('Limit').item.json.question }}",
+            "statut": "échec",
+            "resultat": "échec",
+            "constat": "={{ 'Échec après 3 essais : ' + ($json.error ? ($json.error.message || $json.error) : 'erreur inconnue') }}",
+            "citations": "",
+            "verification": "",
+            "essais": "3"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cible",
+              "displayName": "cible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "question",
+              "displayName": "question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "resultat",
+              "displayName": "resultat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "constat",
+              "displayName": "constat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "citations",
+              "displayName": "citations",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "verification",
+              "displayName": "verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "essais",
+              "displayName": "essais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "n16-3353df",
+      "name": "Écrire l’échec",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2340,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      },
+      "id": "n17-4ca101",
+      "name": "Réunir",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2580,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "COLLER_L_ID_DE_LA_FEUILLE_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "tableau",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "n18-aa2353",
+      "name": "Lire le tableau",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2820,
+        200
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-ligne",
+              "name": "ligne",
+              "value": "=[{{ $json.id }}] {{ $json.cible }} ({{ $json.statut }}{{ $json.verification ? ', ' + $json.verification : '' }}) : {{ $json.constat }}",
+              "type": "string"
+            },
+            {
+              "id": "a-essais_n",
+              "name": "essais_n",
+              "value": "={{ Number($json.essais) || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "a-un",
+              "name": "un",
+              "value": "1",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n19-69c6c3",
+      "name": "Ligne",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3060,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "ligne",
+              "separateBy": "\n"
+            },
+            {
+              "aggregation": "sum",
+              "field": "essais_n"
+            },
+            {
+              "aggregation": "sum",
+              "field": "un"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n20-1a6c29",
+      "name": "Résultats",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Données d’essai').first().json.config }}",
+              "rightValue": "equipe+verif+arbitre",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n21-1abdd6",
+      "name": "Arbitre ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Résultats de l’équipe (un par ligne : [numéro] cible (statut) : constat) :\n{{ $('Résultats').first().json.concatenated_ligne }}\n\nTu es l’arbitre. Cherche les contradictions entre ces résultats, par exemple une commande promise avec un tissu que le stock dit épuisé.\nRègles écrites d’avance :\n1. Le stock prime sur une promesse de livraison : si une commande utilise un tissu épuisé, ou en réassort après la date promise, elle est à risque.\n2. Un montant ou une date incertain : tu passes la main à un humain (contradiction = vrai, a_risque vide, regle = règle 2).\n3. Tu n’inventes aucune règle ni aucune information.\nRends : contradiction (vrai ou faux), a_risque (codes des commandes à risque), regle (la règle appliquée, ou vide), resume (une phrase qui cite les résultats concernés par leur numéro), message_propose (trois phrases pour la cliente d’une commande à risque, sans promettre de date ; vide s’il n’y en a pas).",
+        "hasOutputParser": true
+      },
+      "id": "n22-fe07b5",
+      "name": "Arbitre",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        3780,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n23-9fb9dc",
+      "name": "Gemini arbitre",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        3780,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"contradiction\": {\n      \"type\": \"boolean\"\n    },\n    \"a_risque\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"regle\": {\n      \"type\": \"string\"\n    },\n    \"resume\": {\n      \"type\": \"string\"\n    },\n    \"message_propose\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"contradiction\",\n    \"a_risque\",\n    \"regle\",\n    \"resume\",\n    \"message_propose\"\n  ]\n}"
+      },
+      "id": "n24-4cf6e8",
+      "name": "Décision (JSON)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3980,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.output.contradiction }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Données d’essai').first().json.humain }}",
+              "rightValue": "oui",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n25-626240",
+      "name": "À valider ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4020,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "sendTo": "VOTRE_ADRESSE_EMAIL",
+        "subject": "Awa · message à valider avant envoi",
+        "message": "={{ 'Commandes à risque : ' + $('Arbitre').first().json.output.a_risque.join(', ') + '\\n\\n' + $('Arbitre').first().json.output.resume + '\\n\\nMessage proposé :\\n' + $('Arbitre').first().json.output.message_propose }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "id": "n26-ece955",
+      "name": "Validation humaine",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4260,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu es l’assistante d’Awa Pagnes. Rédige la note de la semaine à partir de ces résultats seulement, sans connaissance générale.\n\nRésultats :\n{{ $('Résultats').first().json.concatenated_ligne }}\n\n{{ $('Arbitre').isExecuted ? 'Analyse de l’arbitre : ' + $('Arbitre').first().json.output.resume + ' Commandes à risque : ' + $('Arbitre').first().json.output.a_risque.join(', ') : '' }}\n{{ $('Validation humaine').isExecuted ? ($('Validation humaine').first().json.data.approved ? 'Message validé par Awa : ' + $('Arbitre').first().json.output.message_propose : 'Message refusé par Awa : ne pas l’envoyer.') : '' }}\n\nFormat : un paragraphe par commande (état, avec le numéro du résultat entre crochets), puis la liste des tissus à réassortir, puis une section « À risque » si l’arbitre en signale. Pour toute tâche dont le statut est échec, ne dis rien du fond : liste-la dans une section « Non traité » avec sa raison. N’invente rien.",
+        "hasOutputParser": false
+      },
+      "id": "n27-01ac90",
+      "name": "Note",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        4500,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n28-eed9eb",
+      "name": "Gemini note",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        4500,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-note",
+              "name": "note",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "a-nb_taches",
+              "name": "nb_taches",
+              "value": "={{ $('Résultats').first().json.sum_un }}",
+              "type": "number"
+            },
+            {
+              "id": "a-essais_total",
+              "name": "essais_total",
+              "value": "={{ $('Résultats').first().json.sum_essais_n }}",
+              "type": "number"
+            },
+            {
+              "id": "a-config",
+              "name": "config",
+              "value": "={{ $('Données d’essai').first().json.config }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "n29-b4bab7",
+      "name": "Sortie",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4740,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Données d’essai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Données d’essai": {
+      "main": [
+        [
+          {
+            "node": "Seul ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seul ?": {
+      "main": [
+        [
+          {
+            "node": "Agent seul",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vider le tableau",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini agent seul": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent seul",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "recherche_documentation": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent seul",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent seul": {
+      "main": [
+        [
+          {
+            "node": "Sortie (seul)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini planificateur": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vider le tableau": {
+      "main": [
+        [
+          {
+            "node": "Planificateur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planificateur": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Exécuter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exécuter": {
+      "main": [
+        [
+          {
+            "node": "Réunir",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Écrire l’échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Écrire l’échec": {
+      "main": [
+        [
+          {
+            "node": "Réunir",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Réunir": {
+      "main": [
+        [
+          {
+            "node": "Lire le tableau",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire le tableau": {
+      "main": [
+        [
+          {
+            "node": "Ligne",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ligne": {
+      "main": [
+        [
+          {
+            "node": "Résultats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résultats": {
+      "main": [
+        [
+          {
+            "node": "Arbitre ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini arbitre": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Arbitre",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Décision (JSON)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Arbitre",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arbitre ?": {
+      "main": [
+        [
+          {
+            "node": "Arbitre",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arbitre": {
+      "main": [
+        [
+          {
+            "node": "À valider ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "À valider ?": {
+      "main": [
+        [
+          {
+            "node": "Validation humaine",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini note": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Note",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation humaine": {
+      "main": [
+        [
+          {
+            "node": "Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note": {
+      "main": [
+        [
+          {
+            "node": "Sortie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
